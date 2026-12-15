@@ -34,6 +34,9 @@
       backdrop-filter: blur(12px);
       border: 1px solid rgba(226, 232, 240, 0.9);
     }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -46,7 +49,7 @@
 <body>
 
   <!-- Top Hero / Compact Widget Header -->
-  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white pt-5 pb-6 px-4 rounded-b-3xl shadow-lg sticky top-0 z-30">
+  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white pt-4 pb-5 px-4 rounded-b-3xl shadow-lg sticky top-0 z-30">
     <div class="max-w-xl mx-auto">
       <div class="flex items-start justify-between gap-2">
         <div class="flex-1 min-w-0">
@@ -55,31 +58,51 @@
               🎄 Nataru Trip Hub
             </span>
             <button onclick="openTripSettings()" class="text-xs text-slate-300 hover:text-white underline decoration-dotted">
-              Ubah Info
+              Ubah Info & Jam
             </button>
           </div>
-          <h1 id="tripTitleDisplay" class="text-xl font-extrabold tracking-tight truncate">Liburan Nataru Keluarga</h1>
+          <h1 id="tripTitleDisplay" class="text-lg sm:text-xl font-extrabold tracking-tight truncate">Liburan Nataru Rombongan</h1>
           <p id="tripDestDisplay" class="text-xs text-slate-300 truncate mt-0.5">📍 Puncak / Bandung • 25 Des – 27 Des 2026</p>
         </div>
+      </div>
 
-        <!-- Countdown Badge -->
-        <div class="bg-white/10 border border-white/15 rounded-2xl px-3 py-2 text-center shrink-0 min-w-[82px]">
-          <div id="countdownValue" class="text-lg font-extrabold text-amber-300 leading-none">--</div>
-          <div id="countdownLabel" class="text-[10px] uppercase tracking-wider text-slate-300 mt-1">Hari Lagi</div>
+      <!-- Live Countdown Per Detik -->
+      <div id="countdownContainer" class="mt-3 bg-white/10 border border-white/15 rounded-2xl p-2.5">
+        <div class="flex items-center justify-between text-[10px] text-slate-300 mb-1.5 px-1">
+          <span class="uppercase tracking-wider font-semibold text-amber-300">⏳ Hitung Mundur Keberangkatan</span>
+          <span id="countdownTargetText" class="text-slate-300">25 Des 2026, 06:30</span>
+        </div>
+        <div id="countdownBoxes" class="grid grid-cols-4 gap-2 text-center tabular-nums">
+          <div class="bg-slate-950/50 rounded-xl py-1.5 px-1 border border-white/10">
+            <div id="cdDays" class="text-base sm:text-lg font-extrabold text-amber-300 leading-tight">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-slate-300">Hari</div>
+          </div>
+          <div class="bg-slate-950/50 rounded-xl py-1.5 px-1 border border-white/10">
+            <div id="cdHours" class="text-base sm:text-lg font-extrabold text-white leading-tight">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-slate-300">Jam</div>
+          </div>
+          <div class="bg-slate-950/50 rounded-xl py-1.5 px-1 border border-white/10">
+            <div id="cdMinutes" class="text-base sm:text-lg font-extrabold text-white leading-tight">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-slate-300">Menit</div>
+          </div>
+          <div class="bg-slate-950/50 rounded-xl py-1.5 px-1 border border-amber-400/30">
+            <div id="cdSeconds" class="text-base sm:text-lg font-extrabold text-emerald-300 leading-tight">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-slate-300">Detik</div>
+          </div>
         </div>
       </div>
 
       <!-- Mini Widget Summary Strip -->
-      <div class="grid grid-cols-3 gap-2 mt-4">
-        <button onclick="switchTab('expenses')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2.5 text-left border border-white/10">
+      <div class="grid grid-cols-3 gap-2 mt-2.5">
+        <button onclick="switchTab('expenses')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2 text-left border border-white/10">
           <div class="text-[10px] text-slate-300">Total Biaya</div>
           <div id="summaryTotalExpense" class="text-xs sm:text-sm font-bold text-emerald-300 truncate mt-0.5">Rp 0</div>
         </button>
-        <button onclick="switchTab('packing')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2.5 text-left border border-white/10">
+        <button onclick="switchTab('packing')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2 text-left border border-white/10">
           <div class="text-[10px] text-slate-300">Packing Siap</div>
           <div id="summaryPacking" class="text-xs sm:text-sm font-bold text-sky-300 mt-0.5">0%</div>
         </button>
-        <button onclick="switchTab('itinerary')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2.5 text-left border border-white/10">
+        <button onclick="switchTab('itinerary')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2 text-left border border-white/10">
           <div class="text-[10px] text-slate-300">Agenda Next</div>
           <div id="summaryNextAgenda" class="text-xs sm:text-sm font-bold text-amber-200 truncate mt-0.5">-</div>
         </button>
@@ -353,9 +376,15 @@
           <label class="font-semibold text-slate-700 block mb-1">Destinasi & Tanggal Teks</label>
           <input id="inputTripDest" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-indigo-600" />
         </div>
-        <div>
-          <label class="font-semibold text-slate-700 block mb-1">Tanggal Berangkat (Countdown)</label>
-          <input id="inputTripDate" type="date" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-indigo-600" />
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Tanggal Berangkat</label>
+            <input id="inputTripDate" type="date" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-indigo-600" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Jam Berangkat</label>
+            <input id="inputTripTime" type="time" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-indigo-600" />
+          </div>
         </div>
       </div>
       <button onclick="saveTripSettings()" class="w-full bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl">Simpan Perubahan</button>
@@ -503,13 +532,14 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'nataru_travel_hub_v2';
+    const STORAGE_KEY = 'nataru_travel_hub_v3';
 
     const DEFAULT_DATA = {
       trip: {
         title: 'Liburan Nataru Rombongan',
         destination: '📍 Puncak / Bandung • 25 Des – 27 Des 2026',
-        startDate: '2026-12-25'
+        startDate: '2026-12-25',
+        startTime: '06:30'
       },
       notepad: 'Masih nimbang rute lewat Tol Jagorawi atau alternatif pagi buta biar nggak terjebak kepadatan Nataru. Cek juga ketersediaan parkir & jam buka tempat makan.',
       selectedIdeaStatus: 'Semua',
@@ -580,6 +610,10 @@
       return 'Rp ' + Math.round(num).toLocaleString('id-ID');
     }
 
+    function pad2(num) {
+      return String(Math.max(0, Math.floor(num))).padStart(2, '0');
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('tab-' + tabName).classList.remove('hidden');
@@ -607,28 +641,49 @@
       el.classList.remove('flex');
     }
 
+    // ================= LIVE COUNTDOWN PER DETIK =================
+    function updateLiveCountdown() {
+      const timeStr = appData.trip.startTime || '06:30';
+      const target = new Date(`${appData.trip.startDate}T${timeStr}:00`);
+      const now = new Date();
+      const diffMs = target.getTime() - now.getTime();
+
+      const targetLabel = document.getElementById('countdownTargetText');
+      if (!isNaN(target.getTime())) {
+        const formattedDate = target.toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+        targetLabel.textContent = `${formattedDate}, ${timeStr}`;
+      }
+
+      if (diffMs <= 0) {
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMinutes').textContent = '00';
+        document.getElementById('cdSeconds').textContent = '00';
+        targetLabel.textContent = '🎉 Waktunya Berangkat!';
+        return;
+      }
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('cdDays').textContent = pad2(days);
+      document.getElementById('cdHours').textContent = pad2(hours);
+      document.getElementById('cdMinutes').textContent = pad2(minutes);
+      document.getElementById('cdSeconds').textContent = pad2(seconds);
+    }
+
     function renderHeader() {
       document.getElementById('tripTitleDisplay').textContent = appData.trip.title;
       document.getElementById('tripDestDisplay').textContent = appData.trip.destination;
 
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const target = new Date(appData.trip.startDate + 'T00:00:00');
-      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-
-      const valEl = document.getElementById('countdownValue');
-      const lblEl = document.getElementById('countdownLabel');
-
-      if (diffDays > 0) {
-        valEl.textContent = diffDays;
-        lblEl.textContent = 'Hari Lagi';
-      } else if (diffDays === 0) {
-        valEl.textContent = 'HARI H';
-        lblEl.textContent = 'Berangkat!';
-      } else {
-        valEl.textContent = 'ON TRIP';
-        lblEl.textContent = 'Selamat Liburan';
-      }
+      updateLiveCountdown();
 
       const totalExp = appData.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
       document.getElementById('summaryTotalExpense').textContent = formatRupiah(totalExp);
@@ -646,6 +701,7 @@
       document.getElementById('inputTripTitle').value = appData.trip.title;
       document.getElementById('inputTripDest').value = appData.trip.destination;
       document.getElementById('inputTripDate').value = appData.trip.startDate;
+      document.getElementById('inputTripTime').value = appData.trip.startTime || '06:30';
       openModal('modalTripSettings');
     }
 
@@ -653,9 +709,10 @@
       appData.trip.title = document.getElementById('inputTripTitle').value.trim() || 'Liburan Nataru';
       appData.trip.destination = document.getElementById('inputTripDest').value.trim() || 'Destinasi Liburan';
       appData.trip.startDate = document.getElementById('inputTripDate').value || '2026-12-25';
+      appData.trip.startTime = document.getElementById('inputTripTime').value || '06:30';
       saveData();
       closeModal('modalTripSettings');
-      showToast('Info perjalanan diperbarui');
+      showToast('Info & waktu hitung mundur diperbarui');
     }
 
     // ================= IDEAS & NOTEPAD =================
@@ -1209,6 +1266,7 @@
     }
 
     renderAll();
+    setInterval(updateLiveCountdown, 1000);
   </script>
 </body>
 </html>
