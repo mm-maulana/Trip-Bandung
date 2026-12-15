@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Nataru Travel Command Center & Split Bill</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding-bottom: 92px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Hero / Compact Widget Header -->
+  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white pt-5 pb-6 px-4 rounded-b-3xl shadow-lg sticky top-0 z-30">
+    <div class="max-w-xl mx-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+              🎄 Nataru Trip Hub
+            </span>
+            <button onclick="openTripSettings()" class="text-xs text-slate-300 hover:text-white underline decoration-dotted">
+              Ubah Info
+            </button>
+          </div>
+          <h1 id="tripTitleDisplay" class="text-xl font-extrabold tracking-tight truncate">Liburan Nataru Keluarga</h1>
+          <p id="tripDestDisplay" class="text-xs text-slate-300 truncate mt-0.5">📍 Puncak / Bandung • 25 Des – 27 Des 2026</p>
+        </div>
+
+        <!-- Countdown Badge -->
+        <div class="bg-white/10 border border-white/15 rounded-2xl px-3 py-2 text-center shrink-0 min-w-[82px]">
+          <div id="countdownValue" class="text-lg font-extrabold text-amber-300 leading-none">--</div>
+          <div id="countdownLabel" class="text-[10px] uppercase tracking-wider text-slate-300 mt-1">Hari Lagi</div>
+        </div>
+      </div>
+
+      <!-- Mini Widget Summary Strip -->
+      <div class="grid grid-cols-3 gap-2 mt-4">
+        <button onclick="switchTab('expenses')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2.5 text-left border border-white/10">
+          <div class="text-[10px] text-slate-300">Total Biaya</div>
+          <div id="summaryTotalExpense" class="text-xs sm:text-sm font-bold text-emerald-300 truncate mt-0.5">Rp 0</div>
+        </button>
+        <button onclick="switchTab('packing')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2.5 text-left border border-white/10">
+          <div class="text-[10px] text-slate-300">Packing Siap</div>
+          <div id="summaryPacking" class="text-xs sm:text-sm font-bold text-sky-300 mt-0.5">0%</div>
+        </button>
+        <button onclick="switchTab('itinerary')" class="bg-white/10 hover:bg-white/15 transition rounded-2xl p-2.5 text-left border border-white/10">
+          <div class="text-[10px] text-slate-300">Agenda Next</div>
+          <div id="summaryNextAgenda" class="text-xs sm:text-sm font-bold text-amber-200 truncate mt-0.5">-</div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-xl mx-auto px-4 pt-4">
+
+    <!-- TAB 1: RUNDOWN / ITINERARY -->
+    <section id="tab-itinerary" class="tab-section animate-fade space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Rundown Perjalanan</h2>
+          <p class="text-xs text-slate-500">Tap ceklis untuk tandai agenda selesai</p>
+        </div>
+        <button onclick="openModal('modalItinerary')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5">
+          <span>+ Agenda</span>
+        </button>
+      </div>
+
+      <!-- Day Filter Pills -->
+      <div id="dayFilterContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Itinerary List -->
+      <div id="itineraryList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 2: SMART PACKING CHECKLIST -->
+    <section id="tab-packing" class="tab-section hidden animate-fade space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Smart Packing List</h2>
+          <p class="text-xs text-slate-500">Tersimpan otomatis di perangkat ini</p>
+        </div>
+        <button onclick="openModal('modalPacking')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm">
+          + Barang
+        </button>
+      </div>
+
+      <!-- Progress Card -->
+      <div class="glass-card rounded-2xl p-4 shadow-sm">
+        <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+          <span class="text-slate-600">Kesiapan Barang Bawaan</span>
+          <span id="packingProgressText" class="text-indigo-600">0 / 0 barang (0%)</span>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+          <div id="packingProgressBar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div id="packingCategoryFilter" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Packing Items -->
+      <div id="packingList" class="space-y-2"></div>
+    </section>
+
+    <!-- TAB 3: PATUNGAN & SPLIT BILL -->
+    <section id="tab-expenses" class="tab-section hidden animate-fade space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Patungan & Split Bill</h2>
+          <p class="text-xs text-slate-500">Hitung otomatis siapa bayar ke siapa</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openModal('modalMembers')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-2 rounded-xl">
+            👥 Anggota
+          </button>
+          <button onclick="openExpenseModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm">
+            + Biaya
+          </button>
+        </div>
+      </div>
+
+      <!-- Settlement Summary Card -->
+      <div class="glass-card rounded-2xl p-4 shadow-sm border-l-4 border-l-emerald-500 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Penyelesaian Patungan</h3>
+            <p id="perPersonAvg" class="text-xs text-slate-500 mt-0.5">Rata-rata per orang: Rp 0</p>
+          </div>
+          <button onclick="copySettlementWA()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center gap-1">
+            📋 Salin ke WA
+          </button>
+        </div>
+        <div id="settlementList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Member Balances -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Saldo Masing-Masing Anggota</h3>
+        <div id="memberBalanceGrid" class="grid grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- Expense History -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Riwayat Pengeluaran</h3>
+        <div id="expenseList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INFO PENTING, DARURAT & BACKUP -->
+    <section id="tab-info" class="tab-section hidden animate-fade space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Brankas Info & Darurat</h2>
+          <p class="text-xs text-slate-500">Kode booking, kontak penting & backup data</p>
+        </div>
+        <button onclick="openModal('modalVault')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm">
+          + Catatan
+        </button>
+      </div>
+
+      <!-- Emergency Quick Dial -->
+      <div class="glass-card rounded-2xl p-4 shadow-sm">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-2.5">🚨 Panggilan Darurat Cepat</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <a href="tel:112" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl p-2.5 text-center">
+            <div class="text-sm font-extrabold text-rose-700">112</div>
+            <div class="text-[11px] text-rose-600 font-medium">Darurat Umum</div>
+          </a>
+          <a href="tel:110" class="bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-center">
+            <div class="text-sm font-extrabold text-slate-800">110</div>
+            <div class="text-[11px] text-slate-600 font-medium">Polisi</div>
+          </a>
+          <a href="tel:119" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl p-2.5 text-center">
+            <div class="text-sm font-extrabold text-amber-700">119</div>
+            <div class="text-[11px] text-amber-600 font-medium">Ambulans</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Vault Notes -->
+      <div id="vaultList" class="space-y-2.5"></div>
+
+      <!-- Backup & Share JSON -->
+      <div class="glass-card rounded-2xl p-4 shadow-sm space-y-3">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">💾 Backup & Bagikan Data Trip</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Ekspor file JSON untuk dikirim ke HP rombongan lain atau cadangan data.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportDataJSON()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold py-2.5 px-3 rounded-xl">
+            ⬇️ Ekspor JSON
+          </button>
+          <label class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold py-2.5 px-3 rounded-xl text-center cursor-pointer">
+            ⬆️ Impor JSON
+            <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+          </label>
+        </div>
+        <button onclick="resetDemoData()" class="w-full text-[11px] text-rose-600 hover:underline pt-1">
+          Reset ke Data Contoh Awal
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-30">
+    <div class="max-w-xl mx-auto grid grid-cols-4 h-16">
+      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center gap-1 text-indigo-600 font-bold">
+        <span class="text-lg leading-none">🗓️</span>
+        <span class="text-[11px]">Rundown</span>
+      </button>
+      <button onclick="switchTab('packing')" data-tab="packing" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+        <span class="text-lg leading-none">🎒</span>
+        <span class="text-[11px]">Packing</span>
+      </button>
+      <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+        <span class="text-lg leading-none">💸</span>
+        <span class="text-[11px]">Split Bill</span>
+      </button>
+      <button onclick="switchTab('info')" data-tab="info" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
+        <span class="text-lg leading-none">🔐</span>
+        <span class="text-[11px]">Info & Backup</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Modal: Trip Settings -->
+  <div id="modalTripSettings" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base">Pengaturan Perjalanan</h3>
+        <button onclick="closeModal('modalTripSettings')" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Nama Perjalanan</label>
+          <input id="inputTripTitle" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-indigo-600" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Destinasi & Tanggal Teks</label>
+          <input id="inputTripDest" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-indigo-600" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Tanggal Berangkat (Countdown)</label>
+          <input id="inputTripDate" type="date" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-indigo-600" />
+        </div>
+      </div>
+      <button onclick="saveTripSettings()" class="w-full bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl">Simpan Perubahan</button>
+    </div>
+  </div>
+
+  <!-- Modal: Add Itinerary -->
+  <div id="modalItinerary" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base">Tambah Agenda Rundown</h3>
+        <button onclick="closeModal('modalItinerary')" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Hari Ke-</label>
+            <select id="itinDay" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+              <option value="Hari 1">Hari 1</option>
+              <option value="Hari 2">Hari 2</option>
+              <option value="Hari 3">Hari 3</option>
+              <option value="Hari 4">Hari 4</option>
+              <option value="Hari 5">Hari 5</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Jam</label>
+            <input id="itinTime" type="time" value="08:00" class="w-full border border-slate-300 rounded-xl px-3 py-2.5" />
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Nama Kegiatan</label>
+          <input id="itinTitle" type="text" placeholder="Contoh: Berangkat dari Jakarta" class="w-full border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Lokasi / Link Maps (Opsional)</label>
+          <input id="itinLocation" type="text" placeholder="Contoh: Rest Area KM 57 atau URL Maps" class="w-full border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Catatan</label>
+          <input id="itinNote" type="text" placeholder="Contoh: Isi bensin penuh sebelum tol" class="w-full border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+      </div>
+      <button onclick="addItinerary()" class="w-full bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl">Simpan Agenda</button>
+    </div>
+  </div>
+
+  <!-- Modal: Add Packing -->
+  <div id="modalPacking" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base">Tambah Barang Bawaan</h3>
+        <button onclick="closeModal('modalPacking')" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Nama Barang</label>
+          <input id="packName" type="text" placeholder="Contoh: Powerbank 20.000mAh" class="w-full border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Kategori</label>
+          <select id="packCat" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+            <option value="Dokumen & Uang">Dokumen & Uang</option>
+            <option value="Pakaian">Pakaian</option>
+            <option value="Gadget & Charger">Gadget & Charger</option>
+            <option value="Obat & P3K">Obat & P3K</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+      </div>
+      <button onclick="addPackingItem()" class="w-full bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl">Tambah ke Checklist</button>
+    </div>
+  </div>
+
+  <!-- Modal: Manage Members -->
+  <div id="modalMembers" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base">Anggota Patungan</h3>
+        <button onclick="closeModal('modalMembers')" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <div class="flex gap-2 text-xs">
+        <input id="newMemberName" type="text" placeholder="Nama anggota baru..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2.5" />
+        <button onclick="addMember()" class="bg-indigo-600 text-white font-semibold px-4 rounded-xl">Tambah</button>
+      </div>
+      <div id="memberManageList" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Expense -->
+  <div id="modalExpense" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base">Catat Pengeluaran</h3>
+        <button onclick="closeModal('modalExpense')" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Keterangan Pengeluaran</label>
+          <input id="expTitle" type="text" placeholder="Contoh: Bensin Pertamax / Makan Siang" class="w-full border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Nominal (Rp)</label>
+            <input id="expAmount" type="number" placeholder="150000" class="w-full border border-slate-300 rounded-xl px-3 py-2.5" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700 block mb-1">Ditalangi Oleh</label>
+            <select id="expPaidBy" class="w-full border border-slate-300 rounded-xl px-3 py-2.5"></select>
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Dibagi Rata Untuk:</label>
+          <div id="expSplitWithContainer" class="grid grid-cols-2 gap-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200 max-h-36 overflow-y-auto"></div>
+        </div>
+      </div>
+      <button onclick="addExpense()" class="w-full bg-emerald-600 text-white font-semibold text-xs py-3 rounded-xl">Simpan Pengeluaran</button>
+    </div>
+  </div>
+
+  <!-- Modal: Add Vault Note -->
+  <div id="modalVault" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base">Tambah Info / Kode Booking</h3>
+        <button onclick="closeModal('modalVault')" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Judul Info</label>
+          <input id="vaultTitle" type="text" placeholder="Contoh: Kode Booking Villa / Pelat Mobil" class="w-full border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Detail / Kode</label>
+          <textarea id="vaultDetail" rows="3" placeholder="Masukkan kode reservasi, alamat lengkap, atau nomor kontak..." class="w-full border border-slate-300 rounded-xl px-3 py-2.5"></textarea>
+        </div>
+      </div>
+      <button onclick="addVaultNote()" class="w-full bg-indigo-600 text-white font-semibold text-xs py-3 rounded-xl">Simpan Catatan</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    Tersimpan!
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'nataru_travel_hub_v1';
+
+    const DEFAULT_DATA = {
+      trip: {
+        title: 'Liburan Nataru Rombongan',
+        destination: '📍 Puncak / Bandung • 25 Des – 27 Des 2026',
+        startDate: '2026-12-25'
+      },
+      selectedDay: 'Semua',
+      selectedPackCat: 'Semua',
+      itinerary: [
+        { id: 1, day: 'Hari 1', time: '06:30', title: 'Kumpul & Berangkat dari Jakarta', location: 'Gerbang Tol Ciawi', note: 'Pastikan e-Toll terisi minimal Rp 300.000', done: false },
+        { id: 2, day: 'Hari 1', time: '10:00', title: 'Sarapan & Kopi Pagi', location: 'Puncak Pass', note: 'Istirahat sebentar sebelum lanjut', done: false },
+        { id: 3, day: 'Hari 1', time: '14:00', title: 'Check-in Penginapan / Villa', location: 'The ANP Villas', note: 'Siapkan KTP & bukti booking', done: false },
+        { id: 4, day: 'Hari 2', time: '09:00', title: 'Wisata Alam & Foto Rombongan', location: 'Taman Safari / Lembang', note: 'Bawa jaket dan payung lipat', done: false },
+        { id: 5, day: 'Hari 2', time: '19:30', title: 'BBQ & Makan Malam Bersama', location: 'Area Villa', note: 'Patungan belanja bahan BBQ', done: false },
+        { id: 6, day: 'Hari 3', time: '11:00', title: 'Check-out & Beli Oleh-Oleh', location: 'Pusat Oleh-Oleh', note: 'Cek ulang barang di kamar', done: false }
+      ],
+      packing: [
+        { id: 101, name: 'KTP, SIM & STNK', category: 'Dokumen & Uang', packed: true },
+        { id: 102, name: 'Kartu e-Toll & Uang Tunai Kecil', category: 'Dokumen & Uang', packed: true },
+        { id: 103, name: 'Jaket Hangat / Sweater', category: 'Pakaian', packed: false },
+        { id: 104, name: 'Baju Ganti 3 Hari + Baju Tidur', category: 'Pakaian', packed: false },
+        { id: 105, name: 'Charger HP, Kabel Data & Powerbank', category: 'Gadget & Charger', packed: false },
+        { id: 106, name: 'Obat Pribadi, Tolak Angin & Plester', category: 'Obat & P3K', packed: false },
+        { id: 107, name: 'Payung Lipat / Jas Hujan', category: 'Lainnya', packed: false }
+      ],
+      members: ['Maulana', 'Andi', 'Budi', 'Siti'],
+      expenses: [
+        { id: 201, title: 'Isi BBM Full Tank', amount: 300000, paidBy: 'Maulana', splitWith: ['Maulana', 'Andi', 'Budi', 'Siti'] },
+        { id: 202, title: 'Saldo e-Toll & Parkir', amount: 140000, paidBy: 'Andi', splitWith: ['Maulana', 'Andi', 'Budi', 'Siti'] },
+        { id: 203, title: 'Belanja Camilan & Air Mineral', amount: 120000, paidBy: 'Siti', splitWith: ['Maulana', 'Andi', 'Budi', 'Siti'] }
+      ],
+      vault: [
+        { id: 301, title: 'Kode Booking Penginapan', detail: 'BOOK-NTR-88291 (Check-in mulai pukul 14.00 WIB)' },
+        { id: 302, title: 'Kendaraan & Nomor Kontak Darurat', detail: 'Unit Rental / Pribadi • Kontak PIC Villa: 0812-0000-0000' }
+      ]
+    };
+
+    let appData = loadData();
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 1800);
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    // Navigation Tabs
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('text-slate-500', 'font-medium');
+          btn.classList.add('text-indigo-600', 'font-bold');
+        } else {
+          btn.classList.add('text-slate-500', 'font-medium');
+          btn.classList.remove('text-indigo-600', 'font-bold');
+        }
+      });
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // Trip Header & Countdown
+    function renderHeader() {
+      document.getElementById('tripTitleDisplay').textContent = appData.trip.title;
+      document.getElementById('tripDestDisplay').textContent = appData.trip.destination;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(appData.trip.startDate + 'T00:00:00');
+      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+
+      const valEl = document.getElementById('countdownValue');
+      const lblEl = document.getElementById('countdownLabel');
+
+      if (diffDays > 0) {
+        valEl.textContent = diffDays;
+        lblEl.textContent = 'Hari Lagi';
+      } else if (diffDays === 0) {
+        valEl.textContent = 'HARI H';
+        lblEl.textContent = 'Berangkat!';
+      } else {
+        valEl.textContent = 'ON TRIP';
+        lblEl.textContent = 'Selamat Liburan';
+      }
+
+      // Summary Strip
+      const totalExp = appData.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      document.getElementById('summaryTotalExpense').textContent = formatRupiah(totalExp);
+
+      const totalPack = appData.packing.length;
+      const donePack = appData.packing.filter(p => p.packed).length;
+      const pct = totalPack ? Math.round((donePack / totalPack) * 100) : 0;
+      document.getElementById('summaryPacking').textContent = `${pct}% (${donePack}/${totalPack})`;
+
+      const nextItin = appData.itinerary.find(i => !i.done);
+      document.getElementById('summaryNextAgenda').textContent = nextItin ? `${nextItin.time} ${nextItin.title}` : 'Semua Selesai';
+    }
+
+    function openTripSettings() {
+      document.getElementById('inputTripTitle').value = appData.trip.title;
+      document.getElementById('inputTripDest').value = appData.trip.destination;
+      document.getElementById('inputTripDate').value = appData.trip.startDate;
+      openModal('modalTripSettings');
+    }
+
+    function saveTripSettings() {
+      appData.trip.title = document.getElementById('inputTripTitle').value.trim() || 'Liburan Nataru';
+      appData.trip.destination = document.getElementById('inputTripDest').value.trim() || 'Destinasi Liburan';
+      appData.trip.startDate = document.getElementById('inputTripDate').value || '2026-12-25';
+      saveData();
+      closeModal('modalTripSettings');
+      showToast('Info perjalanan diperbarui');
+    }
+
+    // ================= ITINERARY =================
+    function renderItinerary() {
+      const days = ['Semua', ...new Set(appData.itinerary.map(i => i.day))];
+      if (!days.includes(appData.selectedDay)) appData.selectedDay = 'Semua';
+
+      const filterContainer = document.getElementById('dayFilterContainer');
+      filterContainer.innerHTML = days.map(day => `
+        <button onclick="setDayFilter('${day}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${
+          appData.selectedDay === day ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'
+        }">${day}</button>
+      `).join('');
+
+      const sorted = [...appData.itinerary].sort((a, b) => {
+        if (a.day !== b.day) return a.day.localeCompare(b.day);
+        return a.time.localeCompare(b.time);
+      });
+
+      const filtered = appData.selectedDay === 'Semua' ? sorted : sorted.filter(i => i.day === appData.selectedDay);
+      const listEl = document.getElementById('itineraryList');
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-center text-xs text-slate-400 py-8 bg-white rounded-2xl border border-dashed border-slate-300">Belum ada agenda pada hari ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const mapsUrl = item.location
+          ? (item.location.startsWith('http') ? item.location : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.location)}`)
+          : '';
+
+        return `
+          <div class="glass-card rounded-2xl p-3.5 shadow-sm flex items-start gap-3 ${item.done ? 'opacity-60' : ''}">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleItinerary(${item.id})" class="mt-1 w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${item.day} • ${item.time}</span>
+                ${item.location ? `<a href="${mapsUrl}" target="_blank" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md hover:underline">📍 ${item.location}</a>` : ''}
+              </div>
+              <div class="text-sm font-bold text-slate-900 mt-1 ${item.done ? 'line-through' : ''}">${item.title}</div>
+              ${item.note ? `<p class="text-xs text-slate-500 mt-0.5">${item.note}</p>` : ''}
+            </div>
+            <button onclick="deleteItinerary(${item.id})" class="text-slate-400 hover:text-rose-600 text-xs px-1">🗑️</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setDayFilter(day) {
+      appData.selectedDay = day;
+      renderItinerary();
+    }
+
+    function toggleItinerary(id) {
+      const item = appData.itinerary.find(i => i.id === id);
+      if (item) item.done = !item.done;
+      saveData();
+    }
+
+    function addItinerary() {
+      const day = document.getElementById('itinDay').value;
+      const time = document.getElementById('itinTime').value || '08:00';
+      const title = document.getElementById('itinTitle').value.trim();
+      const location = document.getElementById('itinLocation').value.trim();
+      const note = document.getElementById('itinNote').value.trim();
+
+      if (!title) return showToast('Nama kegiatan wajib diisi');
+
+      appData.itinerary.push({ id: Date.now(), day, time, title, location, note, done: false });
+      document.getElementById('itinTitle').value = '';
+      document.getElementById('itinLocation').value = '';
+      document.getElementById('itinNote').value = '';
+      saveData();
+      closeModal('modalItinerary');
+      showToast('Agenda ditambahkan');
+    }
+
+    function deleteItinerary(id) {
+      appData.itinerary = appData.itinerary.filter(i => i.id !== id);
+      saveData();
+      showToast('Agenda dihapus');
+    }
+
+    // ================= PACKING =================
+    function renderPacking() {
+      const total = appData.packing.length;
+      const packed = appData.packing.filter(p => p.packed).length;
+      const pct = total ? Math.round((packed / total) * 100) : 0;
+
+      document.getElementById('packingProgressText').textContent = `${packed} / ${total} barang (${pct}%)`;
+      document.getElementById('packingProgressBar').style.width = pct + '%';
+
+      const cats = ['Semua', ...new Set(appData.packing.map(p => p.category))];
+      if (!cats.includes(appData.selectedPackCat)) appData.selectedPackCat = 'Semua';
+
+      document.getElementById('packingCategoryFilter').innerHTML = cats.map(cat => `
+        <button onclick="setPackFilter('${cat}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${
+          appData.selectedPackCat === cat ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'
+        }">${cat}</button>
+      `).join('');
+
+      const filtered = appData.selectedPackCat === 'Semua'
+        ? appData.packing
+        : appData.packing.filter(p => p.category === appData.selectedPackCat);
+
+      const listEl = document.getElementById('packingList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-center text-xs text-slate-400 py-8 bg-white rounded-2xl border border-dashed border-slate-300">Belum ada barang di kategori ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="glass-card rounded-2xl px-3.5 py-3 shadow-sm flex items-center justify-between gap-3">
+          <label class="flex items-center gap-3 flex-1 cursor-pointer">
+            <input type="checkbox" ${item.packed ? 'checked' : ''} onchange="togglePack(${item.id})" class="w-4 h-4 accent-indigo-600 rounded" />
+            <div>
+              <div class="text-xs font-bold text-slate-800 ${item.packed ? 'line-through text-slate-400' : ''}">${item.name}</div>
+              <div class="text-[10px] text-slate-500">${item.category}</div>
+            </div>
+          </label>
+          <button onclick="deletePack(${item.id})" class="text-slate-400 hover:text-rose-600 text-xs">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    function setPackFilter(cat) {
+      appData.selectedPackCat = cat;
+      renderPacking();
+    }
+
+    function togglePack(id) {
+      const item = appData.packing.find(p => p.id === id);
+      if (item) item.packed = !item.packed;
+      saveData();
+    }
+
+    function addPackingItem() {
+      const name = document.getElementById('packName').value.trim();
+      const category = document.getElementById('packCat').value;
+      if (!name) return showToast('Nama barang wajib diisi');
+
+      appData.packing.push({ id: Date.now(), name, category, packed: false });
+      document.getElementById('packName').value = '';
+      saveData();
+      closeModal('modalPacking');
+      showToast('Barang ditambahkan');
+    }
+
+    function deletePack(id) {
+      appData.packing = appData.packing.filter(p => p.id !== id);
+      saveData();
+    }
+
+    // ================= SPLIT BILL =================
+    function calculateSplitBill() {
+      const balances = {};
+      appData.members.forEach(m => balances[m] = 0);
+
+      appData.expenses.forEach(exp => {
+        const amount = Number(exp.amount) || 0;
+        const participants = (exp.splitWith || []).filter(m => appData.members.includes(m));
+        if (!participants.length) return;
+
+        if (balances[exp.paidBy] !== undefined) {
+          balances[exp.paidBy] += amount;
+        }
+        const share = amount / participants.length;
+        participants.forEach(p => {
+          balances[p] -= share;
+        });
+      });
+
+      const debtors = [];
+      const creditors = [];
+      Object.entries(balances).forEach(([person, bal]) => {
+        if (bal < -1) debtors.push({ person, amount: -bal });
+        else if (bal > 1) creditors.push({ person, amount: bal });
+      });
+
+      debtors.sort((a, b) => b.amount - a.amount);
+      creditors.sort((a, b) => b.amount - a.amount);
+
+      const settlements = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amount, creditors[j].amount);
+        settlements.push({
+          from: debtors[i].person,
+          to: creditors[j].person,
+          amount: pay
+        });
+        debtors[i].amount -= pay;
+        creditors[j].amount -= pay;
+        if (debtors[i].amount < 1) i++;
+        if (creditors[j].amount < 1) j++;
+      }
+
+      return { balances, settlements };
+    }
+
+    function renderExpenses() {
+      const total = appData.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const avg = appData.members.length ? total / appData.members.length : 0;
+      document.getElementById('perPersonAvg').textContent = `Total: ${formatRupiah(total)} • Rata-rata: ${formatRupiah(avg)}/org`;
+
+      const { balances, settlements } = calculateSplitBill();
+
+      // Settlements
+      const setEl = document.getElementById('settlementList');
+      if (!settlements.length) {
+        setEl.innerHTML = `<div class="text-slate-500 bg-slate-50 rounded-xl p-2.5 text-center">Semua saldo sudah impas (Rp 0) 🎉</div>`;
+      } else {
+        setEl.innerHTML = settlements.map(s => `
+          <div class="flex items-center justify-between bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2">
+            <div><span class="font-bold text-slate-900">${s.from}</span> ➡️ <span class="font-bold text-emerald-800">${s.to}</span></div>
+            <div class="font-extrabold text-emerald-700">${formatRupiah(s.amount)}</div>
+          </div>
+        `).join('');
+      }
+
+      // Member Balances
+      document.getElementById('memberBalanceGrid').innerHTML = Object.entries(balances).map(([name, bal]) => {
+        const isPos = bal >= 0;
+        return `
+          <div class="glass-card rounded-xl p-2.5 shadow-sm">
+            <div class="text-xs font-bold text-slate-800 truncate">${name}</div>
+            <div class="text-xs font-extrabold mt-0.5 ${isPos ? 'text-emerald-600' : 'text-rose-600'}">
+              ${isPos ? '+' : ''}${formatRupiah(bal)}
+            </div>
+            <div class="text-[10px] text-slate-400">${isPos ? 'Terima kembali' : 'Kurang bayar'}</div>
+          </div>
+        `;
+      }).join('');
+
+      // History
+      const expEl = document.getElementById('expenseList');
+      if (!appData.expenses.length) {
+        expEl.innerHTML = `<div class="text-center text-xs text-slate-400 py-8 bg-white rounded-2xl border border-dashed border-slate-300">Belum ada pengeluaran dicatat.</div>`;
+      } else {
+        expEl.innerHTML = [...appData.expenses].reverse().map(exp => `
+          <div class="glass-card rounded-2xl p-3.5 shadow-sm flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-slate-900">${exp.title}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                Ditalangi <span class="font-semibold text-slate-700">${exp.paidBy}</span> • Dibagi ${exp.splitWith.length} orang
+              </div>
+              <div class="text-[10px] text-slate-400 mt-0.5">(${exp.splitWith.join(', ')})</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-emerald-700">${formatRupiah(exp.amount)}</div>
+              <button onclick="deleteExpense(${exp.id})" class="text-[11px] text-slate-400 hover:text-rose-600 mt-1">Hapus</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderMemberManageList();
+    }
+
+    function renderMemberManageList() {
+      document.getElementById('memberManageList').innerHTML = appData.members.map(m => `
+        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          <span class="font-semibold text-slate-800">${m}</span>
+          ${appData.members.length > 1 ? `<button onclick="removeMember('${m}')" class="text-rose-600 font-semibold">Hapus</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function addMember() {
+      const name = document.getElementById('newMemberName').value.trim();
+      if (!name) return;
+      if (appData.members.includes(name)) return showToast('Nama anggota sudah ada');
+      appData.members.push(name);
+      document.getElementById('newMemberName').value = '';
+      saveData();
+      showToast('Anggota ditambahkan');
+    }
+
+    function removeMember(name) {
+      appData.members = appData.members.filter(m => m !== name);
+      saveData();
+    }
+
+    function openExpenseModal() {
+      const paidBySelect = document.getElementById('expPaidBy');
+      paidBySelect.innerHTML = appData.members.map(m => `<option value="${m}">${m}</option>`).join('');
+
+      const splitContainer = document.getElementById('expSplitWithContainer');
+      splitContainer.innerHTML = appData.members.map(m => `
+        <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+          <input type="checkbox" value="${m}" checked class="split-member-cb accent-emerald-600" />
+          <span class="truncate">${m}</span>
+        </label>
+      `).join('');
+
+      openModal('modalExpense');
+    }
+
+    function addExpense() {
+      const title = document.getElementById('expTitle').value.trim();
+      const amount = Number(document.getElementById('expAmount').value);
+      const paidBy = document.getElementById('expPaidBy').value;
+      const splitWith = Array.from(document.querySelectorAll('.split-member-cb:checked')).map(cb => cb.value);
+
+      if (!title || amount <= 0) return showToast('Isi keterangan & nominal valid');
+      if (!splitWith.length) return showToast('Pilih minimal 1 peserta patungan');
+
+      appData.expenses.push({ id: Date.now(), title, amount, paidBy, splitWith });
+      document.getElementById('expTitle').value = '';
+      document.getElementById('expAmount').value = '';
+      saveData();
+      closeModal('modalExpense');
+      showToast('Pengeluaran dicatat');
+    }
+
+    function deleteExpense(id) {
+      appData.expenses = appData.expenses.filter(e => e.id !== id);
+      saveData();
+      showToast('Pengeluaran dihapus');
+    }
+
+    function copySettlementWA() {
+      const total = appData.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const { settlements } = calculateSplitBill();
+
+      let text = `*REKAP PATUNGAN - ${appData.trip.title.toUpperCase()}*\n`;
+      text += `Total Pengeluaran: *${formatRupiah(total)}*\n\n`;
+      text += `*Rincian Transfer Penyelesaian:*\n`;
+
+      if (!settlements.length) {
+        text += `- Semua saldo sudah impas!\n`;
+      } else {
+        settlements.forEach(s => {
+          text += `• ${s.from} ➡️ ${s.to}: *${formatRupiah(s.amount)}*\n`;
+        });
+      }
+
+      text += `\n_Dihitung via Nataru Travel Command Center_`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Rekap disalin! Siap paste ke WA');
+      });
+    }
+
+    // ================= VAULT & BACKUP =================
+    function renderVault() {
+      const listEl = document.getElementById('vaultList');
+      if (!appData.vault.length) {
+        listEl.innerHTML = `<div class="text-center text-xs text-slate-400 py-8 bg-white rounded-2xl border border-dashed border-slate-300">Belum ada catatan penting.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = appData.vault.map(v => `
+        <div class="glass-card rounded-2xl p-3.5 shadow-sm flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-slate-900">${v.title}</div>
+            <div class="text-xs text-slate-600 mt-1 whitespace-pre-line break-words">${v.detail}</div>
+          </div>
+          <button onclick="deleteVault(${v.id})" class="text-slate-400 hover:text-rose-600 text-xs">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    function addVaultNote() {
+      const title = document.getElementById('vaultTitle').value.trim();
+      const detail = document.getElementById('vaultDetail').value.trim();
+      if (!title || !detail) return showToast('Judul & detail wajib diisi');
+
+      appData.vault.push({ id: Date.now(), title, detail });
+      document.getElementById('vaultTitle').value = '';
+      document.getElementById('vaultDetail').value = '';
+      saveData();
+      closeModal('modalVault');
+      showToast('Catatan tersimpan');
+    }
+
+    function deleteVault(id) {
+      appData.vault = appData.vault.filter(v => v.id !== id);
+      saveData();
+    }
+
+    function exportDataJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nataru-trip-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File JSON diunduh');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.trip && parsed.itinerary) {
+            appData = parsed;
+            saveData();
+            showToast('Data berhasil diimpor!');
+          } else {
+            showToast('Format JSON tidak valid');
+          }
+        } catch (err) {
+          showToast('Gagal membaca file JSON');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      if (confirm('Reset semua data kembali ke contoh awal?')) {
+        appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveData();
+        showToast('Data direset');
+      }
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderItinerary();
+      renderPacking();
+      renderExpenses();
+      renderVault();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
