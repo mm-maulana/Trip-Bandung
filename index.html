@@ -1,1335 +1,1148 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Nata Trip ✨ • Bandung Getaway!</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fredoka & Nunito -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nata Trip - Bandung Escape Itinerary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-1: #bae6fd;
+      --sky-2: #e0f2fe;
+      --sky-3: #f0f9ff;
+      --blue-deep: #0c4a6e;
+      --blue-mid: #0284c7;
+      --blue-soft: #38bdf8;
+      --navy: #0f2c4a;
+      --cream: #ffffff;
+      --mint: #d1fae5;
+      --mint-text: #065f46;
+      --pink-soft: #ffe4e6;
+      --pink-text: #be123c;
+      --shadow-sticker: 0 6px 0 #cbd5e1;
+      --shadow-blue: 0 6px 0 #0284c7;
+      --shadow-navy: 0 6px 0 #081c30;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['"Fredoka"', 'sans-serif'],
-                        sans: ['"Nunito"', 'sans-serif'],
-                    },
-                    colors: {
-                        nata: {
-                            sky: '#E6F4FF',
-                            cloud: '#FFFFFF',
-                            blue: '#6CB4EE',
-                            mid: '#BFE2FF',
-                            deep: '#3B82C4',
-                            navy: '#1E3A5F',
-                            butter: '#FFF3B0',
-                            mint: '#CFF5E7',
-                            peach: '#FFE0E6',
-                            lavender: '#E9E3FF',
-                            border: '#CFE6F7',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    <style>
-        /* Reliable mobile & desktop tapping */
-        button, a, [data-action], [role="button"] {
-            touch-action: manipulation;
-            -webkit-tap-highlight-color: transparent;
-        }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #eef7ff;
+      background-image: radial-gradient(#bae6fd 1.6px, transparent 1.6px);
+      background-size: 22px 22px;
+      color: var(--navy);
+      min-height: 100vh;
+      padding-bottom: 60px;
+      overflow-x: hidden;
+    }
 
-        /* Cute Dotted Travel Journal Background */
-        body {
-            background-color: #E6F4FF;
-            background-image: radial-gradient(#BFE2FF 1.8px, transparent 1.8px);
-            background-size: 24px 24px;
-            color: #1E3A5F;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+    /* HERO BANNER */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 65%, #e0f2fe 100%);
+      padding: 36px 20px 54px;
+      text-align: center;
+      overflow: hidden;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.14);
+    }
 
-        /* Cute Soft-Sticker Offset Shadows */
-        .sticker-card {
-            background: #FFFFFF;
-            border: 3px solid #FFFFFF;
-            border-radius: 24px;
-            box-shadow: 0 7px 0 #CFE6F7, 0 12px 24px -8px rgba(30, 58, 95, 0.12);
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
-        }
-        .sticker-card:hover {
-            transform: translateY(-3px) scale(1.005);
-            box-shadow: 0 10px 0 #BFE2FF, 0 18px 28px -10px rgba(30, 58, 95, 0.16);
-        }
-        .sticker-card:active {
-            transform: translateY(2px) scale(0.99);
-            box-shadow: 0 3px 0 #CFE6F7;
-        }
+    .sun-svg {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 68px;
+      height: 68px;
+      animation: floatY 4s ease-in-out infinite;
+    }
 
-        .sticker-pill {
-            box-shadow: 0 4px 0 #CFE6F7;
-            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background-color 0.2s ease;
-        }
-        .sticker-pill:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #CFE6F7;
-        }
-        .sticker-pill-active {
-            box-shadow: 0 4px 0 #1E3A5F;
-        }
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 999px;
+      opacity: 0.9;
+      animation: drift 16s linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+    .cloud-1 { width: 92px; height: 28px; top: 24px; left: -12px; animation-duration: 22s; }
+    .cloud-1::before { width: 42px; height: 42px; top: -20px; left: 14px; }
+    .cloud-1::after { width: 32px; height: 32px; top: -14px; right: 16px; }
 
-        /* Bouncy Floating Cloud & Sun Animations */
-        @keyframes cloudFloat {
-            0%, 100% { transform: translateX(0px) translateY(0px); }
-            50% { transform: translateX(12px) translateY(-6px); }
-        }
-        @keyframes sunSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes gentleBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-        .cloud-1 { animation: cloudFloat 9s ease-in-out infinite; }
-        .cloud-2 { animation: cloudFloat 12s ease-in-out infinite reverse; }
-        .sun-rays { animation: sunSpin 24s linear infinite; transform-origin: 50px 50px; }
-        .bounce-soft { animation: gentleBounce 3.2s ease-in-out infinite; }
+    .cloud-2 { width: 78px; height: 24px; bottom: 26px; right: 10px; animation-duration: 18s; animation-direction: reverse; opacity: 0.85; }
+    .cloud-2::before { width: 34px; height: 34px; top: -16px; left: 12px; }
+    .cloud-2::after { width: 26px; height: 26px; top: -10px; right: 14px; }
 
-        /* Confetti Burst Particle */
-        @keyframes popConfetti {
-            0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
-            100% { transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(320deg); opacity: 0; }
-        }
-        .confetti-piece {
-            position: fixed;
-            width: 9px;
-            height: 9px;
-            border-radius: 3px;
-            pointer-events: none;
-            z-index: 9999;
-            animation: popConfetti 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes drift {
+      0% { transform: translateX(-10px); }
+      50% { transform: translateX(18px); }
+      100% { transform: translateX(-10px); }
+    }
 
-        /* Hide Scrollbar */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hero-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 4px 0 rgba(12, 74, 110, 0.08);
+      margin-bottom: 12px;
+    }
 
-        /* Horizontal Swipe Deck */
-        .swipe-deck {
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-        }
-        .swipe-card {
-            scroll-snap-align: center;
-        }
+    .hero h1 {
+      position: relative;
+      z-index: 2;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 4px 0 #0284c7, 0 8px 18px rgba(2, 132, 199, 0.25);
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
 
-        /* Drag States */
-        .dragging {
-            opacity: 0.55;
-            transform: rotate(-1.5deg) scale(0.97);
-        }
-        .drag-over {
-            border-top: 4px dashed #6CB4EE !important;
-        }
+    .hero p {
+      position: relative;
+      z-index: 2;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-top: 8px;
+    }
 
-        /* Sheet Animation */
-        @keyframes sheetPop {
-            from { opacity: 0; transform: translateY(42px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .sheet-enter {
-            animation: sheetPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
+    /* CONTAINER */
+    .container {
+      max-width: 680px;
+      margin: -28px auto 0;
+      padding: 0 16px;
+      position: relative;
+      z-index: 5;
+    }
 
-        /* Hero Sky Background */
-        .hero-sky {
-            background: linear-gradient(180deg, #6CB4EE 0%, #93CEF7 58%, #BFE2FF 100%);
-        }
-    </style>
+    /* MAIN TABS */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .main-tab {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 13px 12px;
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s;
+    }
+
+    .main-tab:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .main-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: var(--shadow-navy);
+    }
+
+    .tab-pill {
+      background: #e0f2fe;
+      color: var(--blue-deep);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .main-tab.active .tab-pill {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    /* PANELS */
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    /* CARD BOX */
+    .card-box {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px;
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 6px 0 #dbeafe;
+      margin-bottom: 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .progress-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .progress-sub {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .percent-badge {
+      background: #e0f2fe;
+      color: var(--blue-deep);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #0284c7);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* FILTER CHIPS */
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .btn-reset {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid #fecdd3;
+      background: var(--pink-soft);
+      color: var(--pink-text);
+      cursor: pointer;
+      touch-action: manipulation;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ITINERARY CARDS */
+    .itin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .itin-card {
+      background: #ffffff;
+      border: 2px solid #dbeafe;
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 5px 0 #dbeafe;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .itin-card.done {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      box-shadow: 0 5px 0 #bbf7d0;
+    }
+
+    .itin-card.done .itin-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .check-btn {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 12px;
+      border: 2.5px solid #93c5fd;
+      background: #ffffff;
+      color: transparent;
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.checked {
+      background: #10b981;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .itin-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .itin-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .day-tag {
+      background: #e0f2fe;
+      color: var(--blue-deep);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue-mid);
+    }
+
+    .itin-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .note-indicator {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 700;
+      margin-top: 3px;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .itin-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .move-btn {
+      width: 28px;
+      height: 24px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 0.75rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* PACKING FORM & LIST */
+    .add-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .add-input {
+      flex: 1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      outline: none;
+      color: var(--navy);
+    }
+
+    .add-input:focus {
+      border-color: var(--blue-mid);
+    }
+
+    .add-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0 18px;
+      border-radius: 16px;
+      border: none;
+      background: var(--blue-mid);
+      color: #ffffff;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 4px 0 #0369a1;
+    }
+
+    .add-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0369a1;
+    }
+
+    .pack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pack-item {
+      background: #ffffff;
+      border: 2px solid #dbeafe;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 0 #dbeafe;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .pack-item.done {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      box-shadow: 0 4px 0 #bbf7d0;
+    }
+
+    .pack-item.done .pack-text {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .pack-text {
+      flex: 1;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .pack-status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--blue-deep);
+    }
+
+    .pack-item.done .pack-status {
+      background: var(--mint);
+      color: var(--mint-text);
+    }
+
+    .del-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: var(--pink-soft);
+      color: var(--pink-text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 44, 74, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      padding: 22px 20px 28px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .maps-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-mid);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 14px;
+      margin: 10px 0 16px;
+      box-shadow: 0 4px 0 #0369a1;
+    }
+
+    .note-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--blue-deep);
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      padding: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+      resize: vertical;
+      outline: none;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--blue-mid);
+    }
+
+    /* CONFETTI CANVAS */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 28px 16px;
+      color: #64748b;
+      font-weight: 700;
+    }
+  </style>
 </head>
-<body class="font-sans antialiased selection:bg-nata-butter selection:text-nata-navy pb-24">
+<body>
 
-    <!-- ============================================================
-         CUTE HERO BANNER (FLOATING CLOUDS + SMILING SUN SVG)
-         ============================================================ -->
-    <header class="hero-sky relative overflow-hidden pt-7 pb-10 px-4 text-center">
-        <!-- Floating Puffy Clouds -->
-        <svg class="cloud-1 absolute top-4 left-2 w-24 sm:w-32 opacity-90 pointer-events-none" viewBox="0 0 120 60" fill="none">
-            <path d="M25 50h70a18 18 0 0 0 3-35.7A22 22 0 0 0 56 10a18 18 0 0 0-31 12A15 15 0 0 0 25 50Z" fill="#FFFFFF"/>
-        </svg>
-        <svg class="cloud-2 absolute top-10 right-3 w-20 sm:w-28 opacity-85 pointer-events-none" viewBox="0 0 120 60" fill="none">
-            <path d="M25 50h70a18 18 0 0 0 3-35.7A22 22 0 0 0 56 10a18 18 0 0 0-31 12A15 15 0 0 0 25 50Z" fill="#FFFFFF"/>
-        </svg>
+  <canvas id="confetti-canvas"></canvas>
 
-        <!-- Smiling Mini Sun SVG -->
-        <svg class="absolute top-2 right-12 sm:right-24 w-16 h-16 sm:w-20 sm:h-20 pointer-events-none" viewBox="0 0 100 100" fill="none">
-            <g class="sun-rays" stroke="#FFF3B0" stroke-width="5" stroke-linecap="round">
-                <line x1="50" y1="8" x2="50" y2="18"/>
-                <line x1="50" y1="82" x2="50" y2="92"/>
-                <line x1="8" y1="50" x2="18" y2="50"/>
-                <line x1="82" y1="50" x2="92" y2="50"/>
-                <line x1="20" y1="20" x2="27" y2="27"/>
-                <line x1="73" y1="73" x2="80" y2="80"/>
-                <line x1="80" y1="20" x2="73" y2="27"/>
-                <line x1="27" y1="73" x2="20" y2="80"/>
-            </g>
-            <circle cx="50" cy="50" r="24" fill="#FFE66D" stroke="#FFFFFF" stroke-width="3"/>
-            <circle cx="42" cy="46" r="2.8" fill="#1E3A5F"/>
-            <circle cx="58" cy="46" r="2.8" fill="#1E3A5F"/>
-            <circle cx="37" cy="52" r="3" fill="#FFB3C1" opacity="0.7"/>
-            <circle cx="63" cy="52" r="3" fill="#FFB3C1" opacity="0.7"/>
-            <path d="M43 54 Q50 61 57 54" stroke="#1E3A5F" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        </svg>
+  <header class="hero">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <svg class="sun-svg" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="22" fill="#FDE047" />
+      <g stroke="#FDE047" stroke-width="6" stroke-linecap="round">
+        <line x1="50" y1="10" x2="50" y2="20" />
+        <line x1="50" y1="80" x2="50" y2="90" />
+        <line x1="10" y1="50" x2="20" y2="50" />
+        <line x1="80" y1="50" x2="90" y2="50" />
+        <line x1="22" y1="22" x2="29" y2="29" />
+        <line x1="71" y1="71" x2="78" y2="78" />
+        <line x1="78" y1="22" x2="71" y2="29" />
+        <line x1="29" y1="71" x2="22" y2="78" />
+      </g>
+      <circle cx="43" cy="47" r="2.5" fill="#0F2C4A" />
+      <circle cx="57" cy="47" r="2.5" fill="#0F2C4A" />
+      <path d="M44 55 Q50 61 56 55" stroke="#0F2C4A" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+    <div class="hero-badge">✈️ 4 Hari 3 Malam • Bandung Escape</div>
+    <h1>Nata Trip ✨</h1>
+    <p>Kamis – Minggu • Itinerary &amp; Checklist Perlengkapan</p>
+  </header>
 
-        <div class="relative z-10 max-w-2xl mx-auto">
-            <span class="bounce-soft inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-nata-navy font-display text-xs font-bold shadow-[0_4px_0_#CFE6F7] mb-3">
-                <span>✈️</span> 4 Hari 3 Malam • Bandung Escape
-            </span>
-            <h1 class="font-display text-4xl sm:text-5xl font-bold text-white drop-shadow-[0_4px_0_rgba(30,58,95,0.2)] tracking-tight">
-                Nata Trip <span class="text-nata-butter">✨</span>
-            </h1>
-            <p class="text-sm sm:text-base font-bold text-nata-navy/85 mt-1.5">
-                Kamis – Minggu • Itinerary & Checklist Perlengkapan
-            </p>
-        </div>
+  <main class="container">
+    <!-- MAIN TABS -->
+    <nav class="main-tabs">
+      <button type="button" class="main-tab active" data-tab="itinerary">
+        <span>🗓️</span> Itinerary
+        <span class="tab-pill" id="itin-pill">0/20</span>
+      </button>
+      <button type="button" class="main-tab" data-tab="packing">
+        <span>🎒</span> Perlengkapan
+        <span class="tab-pill" id="pack-pill">0/20</span>
+      </button>
+    </nav>
 
-        <!-- Cute Wavy Bottom Divider -->
-        <svg class="absolute bottom-0 left-0 w-full h-6 sm:h-8 pointer-events-none" viewBox="0 0 1440 60" preserveAspectRatio="none">
-            <path d="M0,24 C240,64 480,0 720,30 C960,60 1200,8 1440,34 L1440,60 L0,60 Z" fill="#E6F4FF"/>
-        </svg>
-    </header>
-
-    <!-- ============================================================
-         STICKY NAVIGATION & CONTROLS
-         ============================================================ -->
-    <div class="sticky top-0 z-30 bg-nata-sky/95 backdrop-blur-md border-b-2 border-white/80 py-3">
-        <div class="max-w-3xl mx-auto px-4 space-y-2.5">
-            <!-- Primary Mode Tabs: Itinerary vs Perlengkapan -->
-            <div class="flex items-center justify-center gap-2">
-                <button id="main-tab-itinerary" type="button" data-action="switch-tab" data-tab="itinerary"
-                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-display text-sm font-bold border-2 transition bg-nata-navy text-white border-nata-navy sticker-pill-active">
-                    <span>🗓️</span>
-                    <span>Itinerary</span>
-                    <span id="badge-itinerary-count" class="text-[11px] px-2 py-0.5 rounded-full bg-white/20 text-white">0/20</span>
-                </button>
-                <button id="main-tab-packing" type="button" data-action="switch-tab" data-tab="packing"
-                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-display text-sm font-bold border-2 transition bg-white text-nata-navy border-white sticker-pill hover:bg-nata-butter/60">
-                    <span>🎒</span>
-                    <span>Perlengkapan</span>
-                    <span id="badge-packing-count" class="text-[11px] px-2 py-0.5 rounded-full bg-nata-sky text-nata-deep">0/0 Done</span>
-                </button>
+    <!-- PANEL ITINERARY -->
+    <section id="panel-itinerary" class="panel active">
+      <div class="card-box">
+        <div class="progress-header">
+          <div class="progress-title-wrap">
+            <div class="icon-badge">🗺️</div>
+            <div>
+              <div class="progress-title">Jadwal Nata Trip</div>
+              <div class="progress-sub" id="itin-sub">0 / 20 Selesai</div>
             </div>
-
-            <!-- Itinerary Sub-Controls (Day Tabs + View Toggle) -->
-            <div id="itinerary-subcontrols" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
-                <div id="day-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 snap-x"></div>
-
-                <div class="inline-flex items-center p-1 rounded-full bg-white border-2 border-nata-border shadow-sm self-start sm:self-auto shrink-0">
-                    <button id="btn-view-timeline" type="button" data-action="set-view" data-mode="timeline"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-display text-xs font-semibold transition bg-nata-navy text-white">
-                        <span>📍</span> Timeline
-                    </button>
-                    <button id="btn-view-deck" type="button" data-action="set-view" data-mode="deck"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-display text-xs font-semibold transition text-nata-navy/70 hover:text-nata-navy">
-                        <span>🃏</span> Kartu Geser
-                    </button>
-                </div>
-            </div>
+          </div>
+          <div class="percent-badge" id="itin-pct">0%</div>
         </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="itin-bar"></div>
+        </div>
+        <div class="chip-row" id="day-chips">
+          <button type="button" class="chip active" data-day="Semua">Semua</button>
+          <button type="button" class="chip" data-day="Kamis">Kamis</button>
+          <button type="button" class="chip" data-day="Jumat">Jumat</button>
+          <button type="button" class="chip" data-day="Sabtu">Sabtu</button>
+          <button type="button" class="chip" data-day="Minggu">Minggu</button>
+        </div>
+      </div>
+
+      <div class="itin-list" id="itin-list"></div>
+    </section>
+
+    <!-- PANEL PACKING -->
+    <section id="panel-packing" class="panel">
+      <div class="card-box">
+        <div class="progress-header">
+          <div class="progress-title-wrap">
+            <div class="icon-badge">🧳</div>
+            <div>
+              <div class="progress-title">Checklist Perlengkapan</div>
+              <div class="progress-sub" id="pack-sub">0 / 20 Done — Yuk siapin koper!</div>
+            </div>
+          </div>
+          <div class="percent-badge" id="pack-pct">0%</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="pack-bar"></div>
+        </div>
+        <div class="chip-row" id="pack-chips">
+          <button type="button" class="chip active" data-pfilter="all">Semua</button>
+          <button type="button" class="chip" data-pfilter="todo">Belum</button>
+          <button type="button" class="chip" data-pfilter="done">Done</button>
+        </div>
+        <button type="button" class="btn-reset" id="reset-pack-btn">🔄 Reset Centang</button>
+      </div>
+
+      <div class="card-box">
+        <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.05rem;">+ Tambah Barang Baru</div>
+        <form class="add-form" id="add-pack-form">
+          <input type="text" class="add-input" id="new-pack-input" placeholder="Misal: Kacamata hitam, Topi, Tumbler..." />
+          <button type="submit" class="add-btn">Tambah</button>
+        </form>
+      </div>
+
+      <div class="pack-list" id="pack-list"></div>
+    </section>
+  </main>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="day-tag" id="modal-day">Kamis</span>
+          <span class="time-tag" id="modal-time" style="margin-left:6px;">09.30 – 13.30</span>
+          <h2 class="modal-title" id="modal-title">Blok M - Ciwalk</h2>
+        </div>
+        <button type="button" class="close-btn" id="close-modal-btn">✕</button>
+      </div>
+
+      <button type="button" class="main-tab" id="modal-done-btn" style="width:100%;margin-bottom:8px;">
+        ✅ Tandai Selesai
+      </button>
+
+      <a href="#" target="_blank" rel="noopener" class="maps-btn" id="modal-maps">
+        📍 Buka di Google Maps
+      </a>
+
+      <label class="note-label" for="modal-note">📝 Catatan Nata Trip (Otomatis Tersimpan)</label>
+      <textarea class="note-textarea" id="modal-note" placeholder="Tulis rencana outfit, menu incaran, atau pengingat di sini..."></textarea>
     </div>
+  </div>
 
-    <!-- ============================================================
-         MAIN CONTENT
-         ============================================================ -->
-    <main id="swipe-area" class="max-w-3xl mx-auto px-4 pt-5">
-        <!-- ITINERARY VIEW WRAPPER -->
-        <div id="itinerary-view-wrapper" class="space-y-4">
-            <!-- Itinerary Progress Card -->
-            <div class="sticker-card p-4 bg-white">
-                <div class="flex items-center justify-between gap-3 mb-2.5">
-                    <div class="flex items-center gap-3">
-                        <div id="progress-emoji" class="w-11 h-11 rounded-2xl bg-nata-sky border-2 border-white shadow-sm flex items-center justify-center text-2xl shrink-0">
-                            🎒
-                        </div>
-                        <div>
-                            <h2 class="font-display text-base sm:text-lg font-bold text-nata-navy leading-tight">
-                                Progres Liburan
-                            </h2>
-                            <p id="progress-label" class="text-xs font-semibold text-nata-navy/65">
-                                0/20 Selesai — Yuk berangkat!
-                            </p>
-                        </div>
-                    </div>
-                    <span id="progress-pct" class="font-display text-sm font-bold text-nata-deep bg-nata-sky px-3 py-1 rounded-full border border-nata-border">
-                        0%
-                    </span>
-                </div>
-                <div class="w-full h-3.5 bg-nata-sky rounded-full overflow-hidden p-0.5 border border-nata-border">
-                    <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-nata-blue via-sky-300 to-emerald-400 transition-all duration-500 ease-out" style="width: 0%"></div>
-                </div>
+  <script>
+    (function () {
+      const ITIN_KEY = 'nata_trip_itin_v2';
+      const PACK_KEY = 'nata_trip_packing_v2';
+
+      const defaultItinerary = [
+        { id: 'k1', day: 'Kamis', time: '09.30 – 13.30', title: 'Blok M - Ciwalk', emoji: '🚗', query: 'Cihampelas Walk Bandung', done: false, note: '' },
+        { id: 'k2', day: 'Kamis', time: '14.00 – 16.30', title: 'Hotel', emoji: '🏨', query: 'Hotel Bandung', done: false, note: '' },
+        { id: 'k3', day: 'Kamis', time: '17.00 – 18.00', title: 'Kilogram', emoji: '☕', query: 'Kilogram Pop Up Bandung', done: false, note: '' },
+        { id: 'k4', day: 'Kamis', time: '18.30 – 20.00', title: 'Makan malam', emoji: '🍽️', query: 'Kuliner Malam Bandung', done: false, note: '' },
+        { id: 'k5', day: 'Kamis', time: '20.30 – 22.00', title: 'Braga of Freetime', emoji: '✨', query: 'Jalan Braga Bandung', done: false, note: '' },
+        { id: 'k6', day: 'Kamis', time: '22.30 – 05.30', title: 'Hotel', emoji: '🌙', query: 'Hotel Bandung', done: false, note: '' },
+
+        { id: 'j1', day: 'Jumat', time: '06.00 – 09.30', title: 'BMB Canteen', emoji: '🍳', query: 'BMB Canteen Bandung', done: false, note: '' },
+        { id: 'j2', day: 'Jumat', time: '10.00 – 15.30', title: 'Fun Game (dusun bambu/floating/pine/noah)', emoji: '🌲', query: 'Dusun Bambu Lembang Bandung', done: false, note: '' },
+        { id: 'j3', day: 'Jumat', time: '16.00 – 19.00', title: 'Hotel', emoji: '🛁', query: 'Hotel Bandung', done: false, note: '' },
+        { id: 'j4', day: 'Jumat', time: '19.30 – 21.00', title: 'Makan malam', emoji: '🍜', query: 'Kuliner Malam Bandung', done: false, note: '' },
+        { id: 'j5', day: 'Jumat', time: '21.30 – 22.30', title: 'Braga/Dipatiukur/Lengkong', emoji: '🌃', query: 'Lengkong Kecil Bandung', done: false, note: '' },
+
+        { id: 's1', day: 'Sabtu', time: '06.00 – 09.00', title: 'Nuansa Riung Gunung', emoji: '⛰️', query: 'Nuansa Riung Gunung Pangalengan', done: false, note: '' },
+        { id: 's2', day: 'Sabtu', time: '11.00 – 12.00', title: 'Pasar Cihapit', emoji: '🥟', query: 'Pasar Cihapit Bandung', done: false, note: '' },
+        { id: 's3', day: 'Sabtu', time: '12.00 – 14.00', title: 'Hotel', emoji: '🛏️', query: 'Hotel Bandung', done: false, note: '' },
+        { id: 's4', day: 'Sabtu', time: '14.30 – 18.00', title: 'TSM Bandung', emoji: '🛍️', query: 'Trans Studio Mall Bandung', done: false, note: '' },
+        { id: 's5', day: 'Sabtu', time: '19.00 – 20.30', title: 'Wheels Coffee', emoji: '☕', query: 'Wheels Coffee Roasters Bandung', done: false, note: '' },
+        { id: 's6', day: 'Sabtu', time: '20.40 – 22.30', title: 'Burtok or Dinner Random', emoji: '🍲', query: 'Bubur dan Ketoprak Bandung', done: false, note: '' },
+        { id: 's7', day: 'Sabtu', time: '23.00 – 06.00', title: 'Hotel', emoji: '😴', query: 'Hotel Bandung', done: false, note: '' },
+
+        { id: 'm1', day: 'Minggu', time: '06.00 – 07.30', title: 'Sate Jando', emoji: '🍢', query: 'Sate Jando Gasibu Bandung', done: false, note: '' },
+        { id: 'm2', day: 'Minggu', time: '08.00 – 09.00', title: 'Kartika or Prima', emoji: '🎁', query: 'Kartika Sari Bandung', done: false, note: '' }
+      ];
+
+      const defaultPacking = [
+        { id: 'p1', name: 'KTP / SIM / STNK', done: false },
+        { id: 'p2', name: 'Dompet, ATM & Uang Tunai', done: false },
+        { id: 'p3', name: 'HP & Charger', done: false },
+        { id: 'p4', name: 'Powerbank & Kabel', done: false },
+        { id: 'p5', name: 'Jaket / Outer hangat', done: false },
+        { id: 'p6', name: 'Outfit Kamis (Casual)', done: false },
+        { id: 'p7', name: 'Outfit Jumat (Fun Game)', done: false },
+        { id: 'p8', name: 'Outfit Sabtu (Riung Gunung & Mall)', done: false },
+        { id: 'p9', name: 'Outfit Minggu (Pulang)', done: false },
+        { id: 'p10', name: 'Baju tidur / Piyama', done: false },
+        { id: 'p11', name: 'Pakaian dalam & Kaos kaki', done: false },
+        { id: 'p12', name: 'Sepatu nyaman / Sendal', done: false },
+        { id: 'p13', name: 'Alat mandi (Sikat & Pasta gigi)', done: false },
+        { id: 'p14', name: 'Skincare & Sunscreen', done: false },
+        { id: 'p15', name: 'Deodoran & Parfum', done: false },
+        { id: 'p16', name: 'Obat pribadi & Tolak Angin', done: false },
+        { id: 'p17', name: 'Tisu basah & Tisu kering', done: false },
+        { id: 'p18', name: 'Payung / Jas hujan lipat', done: false },
+        { id: 'p19', name: 'Kantong baju kotor', done: false },
+        { id: 'p20', name: 'Totebag untuk oleh-oleh', done: false }
+      ];
+
+      function safeLoad(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback.map(item => ({ ...item }));
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : fallback.map(item => ({ ...item }));
+        } catch (e) {
+          return fallback.map(item => ({ ...item }));
+        }
+      }
+
+      function safeSave(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      let itinerary = safeLoad(ITIN_KEY, defaultItinerary);
+      let packing = safeLoad(PACK_KEY, defaultPacking);
+      let currentDay = 'Semua';
+      let packFilter = 'all';
+      let activeModalId = null;
+
+      /* CONFETTI */
+      function fireConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#38bdf8', '#0284c7', '#fde047', '#34d399', '#f472b6', '#ffffff'];
+        const pieces = Array.from({ length: 45 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 60,
+          r: 4 + Math.random() * 5,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4,
+          rot: Math.random() * 360
+        }));
+        let frames = 0;
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += 6;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.c;
+            ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 75) requestAnimationFrame(draw);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        draw();
+      }
+
+      /* RENDER ITINERARY */
+      function renderItinerary() {
+        const total = itinerary.length;
+        const doneCount = itinerary.filter(i => i.done).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+        document.getElementById('itin-pill').textContent = `${doneCount}/${total}`;
+        document.getElementById('itin-sub').textContent = `${doneCount} /${total} Selesai`;
+        document.getElementById('itin-pct').textContent = `${pct}\%`; document.getElementById('itin-bar').style.width = `${pct}%`;
+
+        const list = document.getElementById('itin-list');
+        const filtered = currentDay === 'Semua' ? itinerary : itinerary.filter(i => i.day === currentDay);
+
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty-msg">Belum ada jadwal untuk hari ini.</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(item => `
+          <div class="itin-card ${item.done ? 'done' : ''}" data-open="${item.id}">
+            <button type="button" class="check-btn ${item.done ? 'checked' : ''}" data-toggle-itin="${item.id}" aria-label="Tandai selesai">✓</button>
+            <div class="itin-body">
+              <div class="itin-meta">
+                <span class="day-tag">${item.day}</span>
+                <span class="time-tag">⏰ ${item.time}</span>
+              </div>
+              <div class="itin-title">${item.emoji} ${item.title}</div>${item.note ? `<span class="note-indicator">📝 ${item.note}</span>` : ''}
             </div>
-
-            <!-- Context Header -->
-            <div class="flex items-center justify-between gap-2 pt-1">
-                <div>
-                    <h2 id="section-title" class="font-display text-2xl sm:text-3xl font-bold text-nata-navy flex items-center gap-2">
-                        Semua Hari <span>🌈</span>
-                    </h2>
-                    <p id="section-subtitle" class="text-xs sm:text-sm font-semibold text-nata-navy/65 mt-0.5">
-                        Tap kartu buat lihat detail, Maps & catatan seru!
-                    </p>
-                </div>
-                <span id="deck-hint" class="hidden items-center gap-1 bg-nata-butter text-nata-navy text-xs font-bold px-3 py-1.5 rounded-full border-2 border-white shadow-sm shrink-0">
-                    👈 Geser kartu 👉
-                </span>
+            <div class="itin-actions">
+              <button type="button" class="move-btn" data-move="up" data-id="${item.id}" title="Naikkan">▲</button>
+              <button type="button" class="move-btn" data-move="down" data-id="${item.id}" title="Turunkan">▼</button>
             </div>
+          </div>
+        `).join('');
+      }
 
-            <!-- Dynamic Itinerary Cards Container -->
-            <div id="itinerary-container"></div>
-        </div>
+      /* RENDER PACKING */
+      function renderPacking() {
+        const total = packing.length;
+        const doneCount = packing.filter(p => p.done).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
 
-        <!-- PACKING LIST (PERLENGKAPAN) VIEW WRAPPER -->
-        <div id="packing-view-wrapper" class="hidden space-y-5">
-            <!-- Packing Progress Summary Card -->
-            <div class="sticker-card p-4 sm:p-5 bg-white">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <div class="flex items-center gap-3">
-                        <div id="packing-progress-emoji" class="w-12 h-12 rounded-2xl bg-nata-butter border-2 border-white shadow-sm flex items-center justify-center text-2xl shrink-0">
-                            🧳
-                        </div>
-                        <div>
-                            <h2 class="font-display text-xl sm:text-2xl font-bold text-nata-navy leading-tight">
-                                Checklist Perlengkapan
-                            </h2>
-                            <p id="packing-progress-label" class="text-xs sm:text-sm font-semibold text-nata-navy/65">
-                                0 / 0 Done — Yuk siapin koper!
-                            </p>
-                        </div>
-                    </div>
-                    <span id="packing-progress-pct" class="font-display text-sm sm:text-base font-bold text-nata-deep bg-nata-sky px-3.5 py-1 rounded-full border border-nata-border">
-                        0%
-                    </span>
-                </div>
+        document.getElementById('pack-pill').textContent = `${doneCount}/${total}`; document.getElementById('pack-sub').textContent = `${doneCount} / ${total} Done —${doneCount === total && total > 0 ? 'Koper siap jalan!' : 'Yuk siapin koper!'}`;
+        document.getElementById('pack-pct').textContent = `${pct}\%`; document.getElementById('pack-bar').style.width = `${pct}%`;
 
-                <!-- Pastel Progress Bar -->
-                <div class="w-full h-4 bg-nata-sky rounded-full overflow-hidden p-0.5 border border-nata-border mb-4">
-                    <div id="packing-progress-bar" class="h-full rounded-full bg-gradient-to-r from-nata-blue via-sky-300 to-emerald-400 transition-all duration-500 ease-out" style="width: 0%"></div>
-                </div>
+        const list = document.getElementById('pack-list');
+        const filtered = packing.filter(p => {
+          if (packFilter === 'todo') return !p.done;
+          if (packFilter === 'done') return p.done;
+          return true;
+        });
 
-                <!-- Filter Chips + Reset Centang Button -->
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div id="packing-filter-chips" class="flex items-center gap-1.5"></div>
-                    <button type="button" data-action="open-reset" data-mode="packing_checks"
-                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-nata-peach/70 hover:bg-nata-peach text-rose-700 text-xs font-extrabold border border-rose-200 transition">
-                        🔄 Reset Centang
-                    </button>
-                </div>
-            </div>
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty-msg">Tidak ada barang di filter ini.</div>`;
+          return;
+        }
 
-            <!-- Add New Packing Item Form -->
-            <form id="add-packing-form" class="sticker-card p-4 bg-white">
-                <div class="font-display text-sm font-bold text-nata-navy mb-2.5 flex items-center gap-1.5">
-                    <span>➕</span> Tambah Barang Baru
-                </div>
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                    <input id="new-packing-name" type="text" required placeholder="Misal: Kacamata hitam, Topi, Tumbler..."
-                        class="flex-1 rounded-2xl border-2 border-nata-border bg-nata-sky/35 px-3.5 py-2.5 text-sm font-semibold text-nata-navy placeholder:text-nata-navy/40 focus:outline-none focus:border-nata-blue transition">
-                    <select id="new-packing-category"
-                        class="sm:w-48 rounded-2xl border-2 border-nata-border bg-nata-sky/35 px-3 py-2.5 text-sm font-bold text-nata-navy focus:outline-none focus:border-nata-blue transition">
-                        <option value="pakaian">🧥 Pakaian</option>
-                        <option value="toiletries">🧴 Toiletries</option>
-                        <option value="elektronik">🔌 Elektronik</option>
-                        <option value="dokumen_obat">🪪 Dokumen & Obat</option>
-                    </select>
-                    <button type="submit"
-                        class="px-5 py-2.5 rounded-2xl bg-nata-blue hover:bg-nata-deep text-white font-display font-bold text-sm border-b-4 border-nata-deep transition active:translate-y-0.5 shrink-0">
-                        + Tambah
-                    </button>
-                </div>
-            </form>
+        list.innerHTML = filtered.map(item => `
+          <div class="pack-item ${item.done ? 'done' : ''}" data-toggle-pack="${item.id}">
+            <button type="button" class="check-btn ${item.done ? 'checked' : ''}" data-toggle-pack="${item.id}" aria-label="Centang barang">✓</button>
+            <div class="pack-text">${item.name}</div>
+            <span class="pack-status">${item.done ? 'Done' : 'Belum'}</span>
+            <button type="button" class="del-btn" data-del-pack="${item.id}" aria-label="Hapus">🗑️</button>
+          </div>
+        `).join('');
+      }
 
-            <!-- Grouped Packing List Container -->
-            <div id="packing-list-container" class="space-y-4"></div>
-        </div>
+      /* MODAL */
+      function openModal(id) {
+        const item = itinerary.find(i => i.id === id);
+        if (!item) return;
+        activeModalId = id;
+        document.getElementById('modal-day').textContent = item.day;
+        document.getElementById('modal-time').textContent = item.time;
+        document.getElementById('modal-title').textContent = `${item.emoji}${item.title}`;
+        document.getElementById('modal-maps').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query \vert{}\vert{} item.title + ' Bandung')}`; document.getElementById('modal-note').value = item.note \vert{}\vert{} ''; updateModalDoneBtn(item.done); document.getElementById('detail-modal').classList.add('open'); }  function updateModalDoneBtn(isDone) { const btn = document.getElementById('modal-done-btn'); if (isDone) { btn.classList.add('active'); btn.textContent = '🎉 Sudah Selesai (Done)'; } else { btn.classList.remove('active'); btn.textContent = '✅ Tandai Selesai'; } }  function closeModal() { document.getElementById('detail-modal').classList.remove('open'); activeModalId = null; }  /* DELEGATED CLICK HANDLER */ document.addEventListener('click', function (e) { // 1. Main Tabs const tabBtn = e.target.closest('.main-tab[data-tab]'); if (tabBtn) { const target = tabBtn.getAttribute('data-tab'); document.querySelectorAll('.main-tab[data-tab]').forEach(b => b.classList.remove('active')); tabBtn.classList.add('active'); document.querySelectorAll('.panel').forEach(p => p.classList.remove('active')); document.getElementById(`panel-${target}`).classList.add('active');
+          return;
+        }
 
-        <!-- Cute Footer Reset Controls -->
-        <footer class="mt-10 pt-6 border-t-2 border-dashed border-nata-border text-center space-y-3">
-            <p class="font-display text-sm text-nata-navy/70">
-                Dibuat dengan penuh semangat liburan untuk <span class="text-nata-deep font-bold">Nata Trip ✨</span>
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                <button type="button" data-action="open-reset" data-mode="checks"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-nata-navy text-xs font-bold border-2 border-nata-border hover:bg-nata-butter transition shadow-sm">
-                    🔄 Reset Centang Itinerary
-                </button>
-                <button type="button" data-action="open-reset" data-mode="all"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-rose-600 text-xs font-bold border-2 border-rose-100 hover:bg-rose-50 transition shadow-sm">
-                    ✨ Reset Semua
-                </button>
-            </div>
-        </footer>
-    </main>
+        // 2. Day filter chips
+        const dayChip = e.target.closest('[data-day]');
+        if (dayChip) {
+          currentDay = dayChip.getAttribute('data-day');
+          document.querySelectorAll('[data-day]').forEach(c => c.classList.remove('active'));
+          dayChip.classList.add('active');
+          renderItinerary();
+          return;
+        }
 
-    <!-- ============================================================
-         CUTE SLIDE-UP DETAIL SHEET / MODAL
-         ============================================================ -->
-    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-nata-navy/50 backdrop-blur-sm p-0 sm:p-4">
-        <div class="bg-white w-full sm:max-w-md rounded-t-[2rem] sm:rounded-[2rem] border-4 border-white shadow-2xl overflow-hidden sheet-enter max-h-[92vh] flex flex-col">
-            <!-- Pastel Banner -->
-            <div id="modal-banner" class="bg-nata-sky px-6 pt-5 pb-5 relative shrink-0">
-                <div class="w-12 h-1.5 bg-nata-navy/15 rounded-full mx-auto mb-3 sm:hidden"></div>
-                <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3.5">
-                        <div id="modal-emoji-box" class="w-16 h-16 rounded-2xl bg-white border-2 border-white shadow-md flex items-center justify-center text-3xl shrink-0">
-                            🌲
-                        </div>
-                        <div>
-                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                <span id="modal-day-badge" class="px-2.5 py-0.5 rounded-full bg-white/90 text-nata-navy text-[11px] font-extrabold">Kamis</span>
-                                <span id="modal-cat-badge" class="px-2.5 py-0.5 rounded-full bg-nata-navy/10 text-nata-navy text-[11px] font-bold">Wisata Alam</span>
-                            </div>
-                            <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-nata-navy leading-tight">Nama Tempat</h3>
-                            <p id="modal-time" class="text-xs sm:text-sm font-extrabold text-nata-deep mt-0.5 flex items-center gap-1">
-                                <span>⏰</span> 09.30 – 13.30
-                            </p>
-                        </div>
-                    </div>
-                    <button type="button" data-action="close-detail" class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-nata-navy flex items-center justify-center shadow-sm transition shrink-0 font-bold">
-                        ✕
-                    </button>
-                </div>
-            </div>
+        // 3. Packing filter chips
+        const pChip = e.target.closest('[data-pfilter]');
+        if (pChip) {
+          packFilter = pChip.getAttribute('data-pfilter');
+          document.querySelectorAll('[data-pfilter]').forEach(c => c.classList.remove('active'));
+          pChip.classList.add('active');
+          renderPacking();
+          return;
+        }
 
-            <!-- Modal Body -->
-            <div class="p-6 space-y-4 overflow-y-auto">
-                <div>
-                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-nata-deep mb-1">Agenda</div>
-                    <p id="modal-desc" class="text-sm sm:text-base font-bold text-nata-navy"></p>
-                </div>
+        // 4. Toggle Itinerary Done
+        const toggleItin = e.target.closest('[data-toggle-itin]');
+        if (toggleItin) {
+          e.stopPropagation();
+          const id = toggleItin.getAttribute('data-toggle-itin');
+          const item = itinerary.find(i => i.id === id);
+          if (item) {
+            item.done = !item.done;
+            safeSave(ITIN_KEY, itinerary);
+            renderItinerary();
+            if (item.done) fireConfetti();
+          }
+          return;
+        }
 
-                <!-- Cute Bandung Tip Box -->
-                <div class="p-3.5 rounded-2xl bg-nata-butter/60 border-2 border-nata-butter flex items-start gap-3">
-                    <span class="text-xl shrink-0">💡</span>
-                    <div>
-                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-nata-navy">Tips Seru Bandung</div>
-                        <p id="modal-tips" class="text-xs sm:text-sm font-semibold text-nata-navy/85 mt-0.5 leading-relaxed"></p>
-                    </div>
-                </div>
-
-                <!-- Mark Done Sticker Toggle -->
-                <button type="button" data-action="toggle-modal-done" id="modal-toggle-btn"
-                    class="w-full flex items-center justify-between p-3.5 rounded-2xl border-2 transition font-display">
-                    <div class="flex items-center gap-3">
-                        <div id="modal-check-circle" class="w-7 h-7 rounded-xl border-2 flex items-center justify-center text-sm transition">
-                            ✓
-                        </div>
-                        <span class="text-sm sm:text-base font-bold text-nata-navy">Tandai Done / Selesai</span>
-                    </div>
-                    <span id="modal-status-badge" class="text-xs font-extrabold px-3 py-1 rounded-full">Belum</span>
-                </button>
-
-                <!-- Auto-saved Notes -->
-                <div>
-                    <label for="modal-notes" class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-nata-deep mb-1.5">
-                        <span>📝 Catatan Nata Trip</span>
-                        <span class="text-[10px] font-bold text-emerald-600">Tersimpan otomatis</span>
-                    </label>
-                    <textarea id="modal-notes" rows="3"
-                        placeholder="Tulis pengingat lucu di sini, misal: bawa jaket tebal, beli bollen buat keluarga, spot foto wajib..."
-                        class="w-full rounded-2xl border-2 border-nata-border bg-nata-sky/35 p-3.5 text-sm font-semibold text-nata-navy placeholder:text-nata-navy/40 focus:outline-none focus:border-nata-blue resize-none transition"></textarea>
-                </div>
-
-                <!-- Direct Google Maps Button -->
-                <a id="modal-maps-link" href="#" target="_blank" rel="noopener noreferrer"
-                    class="w-full inline-flex items-center justify-center gap-2 bg-nata-blue hover:bg-nata-deep text-white font-display font-bold py-3.5 px-4 rounded-2xl border-b-4 border-nata-deep transition active:translate-y-0.5 text-sm sm:text-base">
-                    <span>🗺️</span> Buka di Google Maps
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- ============================================================
-         CUSTOM RESET CONFIRMATION MODAL
-         ============================================================ -->
-    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-nata-navy/50 backdrop-blur-sm p-4">
-        <div class="bg-white w-full max-w-xs rounded-[2rem] p-6 border-4 border-white shadow-2xl text-center sheet-enter">
-            <div class="text-4xl mb-2">🥺</div>
-            <h3 id="reset-modal-title" class="font-display text-xl font-bold text-nata-navy">Reset Data?</h3>
-            <p id="reset-modal-desc" class="text-xs sm:text-sm font-semibold text-nata-navy/70 mt-1.5 mb-5"></p>
-            <div class="flex items-center gap-2.5">
-                <button type="button" data-action="close-reset" class="flex-1 py-2.5 rounded-2xl bg-nata-sky text-nata-navy font-display font-bold text-sm hover:bg-nata-mid transition">Batal</button>
-                <button type="button" data-action="confirm-reset" class="flex-1 py-2.5 rounded-2xl bg-rose-500 text-white font-display font-bold text-sm border-b-4 border-rose-700 hover:bg-rose-600 transition">Ya, Reset!</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- CUTE TOAST NOTIFICATION -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-nata-navy text-white px-4 py-2.5 rounded-full font-display text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3 flex items-center gap-2">
-        <span id="toast-msg">Tersimpan ✨</span>
-    </div>
-
-    <!-- ============================================================
-         APPLICATION LOGIC (Clean Event Delegation + Safe Storage)
-         ============================================================ -->
-    <script>
-        (function () {
-            'use strict';
-
-            const STORAGE_KEY = 'nata_trip_state_v1';
-            const PACKING_STORAGE_KEY = 'nata_trip_packing_v1';
-
-            // Exact 4-day Bandung Itinerary
-            const DEFAULT_ITINERARY = [
-                // Kamis
-                { id: 'k1', day: 'Kamis', start: '09.30', end: '13.30', title: 'Blok M - Ciwalk', desc: 'Perjalanan', category: 'transport', tips: 'Siapin playlist seru, camilan favorit & e-money! Estimasi sampai Cihampelas pas jam makan siang.', done: false, notes: '', query: 'Cihampelas Walk Bandung' },
-                { id: 'k2', day: 'Kamis', start: '14.00', end: '16.30', title: 'Hotel', desc: 'Check-in & Istirahat', category: 'hotel', tips: 'Waktunya rebahan sebentar, mandi segar, dan siapin outfit kece buat sore nanti.', done: false, notes: '', query: 'Hotel Cihampelas Bandung' },
-                { id: 'k3', day: 'Kamis', start: '17.00', end: '18.00', title: 'Kilogram', desc: 'Cafe / Nongkrong', category: 'coffee', tips: 'Vibe sorenya adem banget! Enak buat ngopi santai sambil foto-foto estetik.', done: false, notes: '', query: 'Kilogram Pop Up Bandung' },
-                { id: 'k4', day: 'Kamis', start: '18.30', end: '20.00', title: 'Makan malam', desc: 'Kuliner', category: 'food', tips: 'Pilih kuliner hangat khas Bandung yang dekat arah Jalan Braga biar hemat waktu.', done: false, notes: '', query: 'Kuliner makan malam enak Bandung' },
-                { id: 'k5', day: 'Kamis', start: '20.30', end: '22.00', title: 'Braga of Freetime', desc: 'Jalan-jalan', category: 'city', tips: 'Jalan santai menikmati lampu heritage Braga, jajan es krim atau roti jadul wajib!', done: false, notes: '', query: 'Jalan Braga Bandung' },
-                { id: 'k6', day: 'Kamis', start: '22.30', end: '05.30', title: 'Hotel', desc: 'Istirahat', category: 'hotel', tips: 'Tidur nyenyak ya! Pasang alarm karena besok pagi berangkat jam 06.00.', done: false, notes: '', query: 'Hotel Bandung' },
-
-                // Jumat
-                { id: 'j1', day: 'Jumat', start: '06.00', end: '09.30', title: 'BMB Canteen', desc: 'Sarapan', category: 'food', tips: 'Datang pagi biar dapat spot nyaman dan menu sarapan lengkap sebelum fun game!', done: false, notes: '', query: 'BMB Canteen Bandung' },
-                { id: 'j2', day: 'Jumat', start: '10.00', end: '15.30', title: 'Fun Game', desc: 'dusun bambu / floating / pine / noah', category: 'game', tips: 'Pakai sepatu nyaman & baju santai. Bawa payung/jas hujan tipis soalnya cuaca Lembang suka kejutan.', done: false, notes: '', query: 'Dusun Bambu Lembang Bandung' },
-                { id: 'j3', day: 'Jumat', start: '16.00', end: '19.00', title: 'Hotel', desc: 'Istirahat', category: 'hotel', tips: 'Recharge energi setelah seharian main seru di alam terbuka!', done: false, notes: '', query: 'Hotel Bandung' },
-                { id: 'j4', day: 'Jumat', start: '19.30', end: '21.00', title: 'Makan malam', desc: 'Kuliner', category: 'food', tips: 'Makan malam hangat bareng sebelum keliling malam Bandung.', done: false, notes: '', query: 'Makan malam Bandung' },
-                { id: 'j5', day: 'Jumat', start: '21.30', end: '22.30', title: 'Braga/Dipatiukur/Lengkong', desc: 'Jalan-jalan', category: 'city', tips: 'Lengkong seru buat street food, Dipatiukur & Braga pas banget buat night walk santai.', done: false, notes: '', query: 'Lengkong Kecil Culinary Night Bandung' },
-
-                // Sabtu
-                { id: 's1', day: 'Sabtu', start: '06.00', end: '09.00', title: 'Nuansa Riung Gunung', desc: 'Wisata Alam', category: 'nature', tips: 'Highlight alam paling adem! Wajib bawa jaket tebal & siapin kamera buat kabut kebun teh pagi.', done: false, notes: '', query: 'Nuansa Riung Gunung Pangalengan' },
-                { id: 's2', day: 'Sabtu', start: '11.00', end: '12.00', title: 'Pasar Cihapit', desc: 'Kuliner & Belanja', category: 'food', tips: 'Hidden gem kuliner legendaris di dalam pasar! Bawa uang tunai secukupnya ya.', done: false, notes: '', query: 'Pasar Cihapit Bandung' },
-                { id: 's3', day: 'Sabtu', start: '12.00', end: '14.00', title: 'Hotel', desc: 'Istirahat', category: 'hotel', tips: 'Rebahan siang dulu sebelum lanjut belanja & jalan-jalan di TSM.', done: false, notes: '', query: 'Hotel Bandung' },
-                { id: 's4', day: 'Sabtu', start: '14.30', end: '18.00', title: 'TSM Bandung', desc: 'Belanja & Hiburan', category: 'shopping', tips: 'Asyik buat ngadem, belanja, atau cari hiburan seru di dalam mall.', done: false, notes: '', query: 'Trans Studio Mall Bandung' },
-                { id: 's5', day: 'Sabtu', start: '19.00', end: '20.30', title: 'Wheels Coffee', desc: 'Cafe / Ngopi', category: 'coffee', tips: 'Kopi dan pastry favorit! Suasananya hangat dan nyaman banget buat ngobrol lama.', done: false, notes: '', query: 'Wheels Coffee Roasters Bandung' },
-                { id: 's6', day: 'Sabtu', start: '20.40', end: '22.30', title: 'Burtok or Dinner Random', desc: 'Kuliner', category: 'food', tips: 'Malam terakhir yang santai—bebas pilih menu paling bikin ngidam!', done: false, notes: '', query: 'Burtok Bandung' },
-                { id: 's7', day: 'Sabtu', start: '23.00', end: '06.00', title: 'Hotel', desc: 'Istirahat', category: 'hotel', tips: 'Packing barang dari malam biar besok pagi lebih santai sebelum pulang.', done: false, notes: '', query: 'Hotel Bandung' },
-
-                // Minggu
-                { id: 'm1', day: 'Minggu', start: '06.00', end: '07.30', title: 'Sate Jando', desc: 'Sarapan', category: 'food', tips: 'Datang lebih pagi biar antreannya santai. Bumbu kacangnya juara!', done: false, notes: '', query: 'Sate Jando Gasibu Bandung' },
-                { id: 'm2', day: 'Minggu', start: '08.00', end: '09.00', title: 'Kartika or Prima', desc: 'Oleh-oleh', category: 'gift', tips: 'Jangan lupa borong pisang bollen & brownies hangat sebelum kembali pulang!', done: false, notes: '', query: 'Kartika Sari Bandung' }
-            ];
-
-            const DAYS = [
-                { key: 'Semua', label: 'Semua', emoji: '🌈' },
-                { key: 'Kamis', label: 'Kamis', emoji: '🚗' },
-                { key: 'Jumat', label: 'Jumat', emoji: '🎮' },
-                { key: 'Sabtu', label: 'Sabtu', emoji: '🌲' },
-                { key: 'Minggu', label: 'Minggu', emoji: '🎁' }
-            ];
-
-            const CATEGORY_STYLE = {
-                transport: { emoji: '🚗', label: 'Perjalanan', bg: 'bg-nata-sky' },
-                hotel:     { emoji: '🏨', label: 'Hotel', bg: 'bg-nata-lavender' },
-                coffee:    { emoji: '☕', label: 'Cafe', bg: 'bg-nata-peach' },
-                food:      { emoji: '🍜', label: 'Kuliner', bg: 'bg-nata-peach' },
-                nature:    { emoji: '🌲', label: 'Wisata Alam', bg: 'bg-nata-mint' },
-                game:      { emoji: '🎮', label: 'Fun Game', bg: 'bg-nata-butter' },
-                city:      { emoji: '✨', label: 'Jalan-jalan', bg: 'bg-nata-lavender' },
-                shopping:  { emoji: '🛍️', label: 'Belanja', bg: 'bg-nata-butter' },
-                gift:      { emoji: '🎁', label: 'Oleh-oleh', bg: 'bg-nata-peach' }
-            };
-
-            const PACKING_CATEGORIES = [
-                { key: 'pakaian', label: 'Pakaian', emoji: '🧥', bg: 'bg-nata-lavender' },
-                { key: 'toiletries', label: 'Toiletries', emoji: '🧴', bg: 'bg-nata-peach' },
-                { key: 'elektronik', label: 'Elektronik', emoji: '🔌', bg: 'bg-nata-butter' },
-                { key: 'dokumen_obat', label: 'Dokumen & Obat', emoji: '🪪', bg: 'bg-nata-mint' }
-            ];
-
-            const DEFAULT_PACKING = [
-                // Pakaian
-                { id: 'p1', category: 'pakaian', name: 'Baju ganti 4 hari', done: false },
-                { id: 'p2', category: 'pakaian', name: 'Jaket / Sweater hangat Lembang', done: false },
-                { id: 'p3', category: 'pakaian', name: 'Celana nyaman', done: false },
-                { id: 'p4', category: 'pakaian', name: 'Piyama', done: false },
-                { id: 'p5', category: 'pakaian', name: 'Kaos kaki & sepatu nyaman', done: false },
-                { id: 'p6', category: 'pakaian', name: 'Sandal & payung lipat', done: false },
-                // Toiletries
-                { id: 'p7', category: 'toiletries', name: 'Sikat & pasta gigi', done: false },
-                { id: 'p8', category: 'toiletries', name: 'Sabun / Shampoo / Facial wash', done: false },
-                { id: 'p9', category: 'toiletries', name: 'Sunscreen & lip balm', done: false },
-                { id: 'p10', category: 'toiletries', name: 'Deodorant & parfum', done: false },
-                { id: 'p11', category: 'toiletries', name: 'Handuk kecil & tisu basah', done: false },
-                // Elektronik
-                { id: 'p12', category: 'elektronik', name: 'HP & Charger', done: false },
-                { id: 'p13', category: 'elektronik', name: 'Powerbank & kabel', done: false },
-                { id: 'p14', category: 'elektronik', name: 'Earphone / TWS', done: false },
-                { id: 'p15', category: 'elektronik', name: 'Tripod / mini stand HP', done: false },
-                // Dokumen & Obat
-                { id: 'p16', category: 'dokumen_obat', name: 'KTP / SIM', done: false },
-                { id: 'p17', category: 'dokumen_obat', name: 'Kartu ATM / E-Money / Uang tunai', done: false },
-                { id: 'p18', category: 'dokumen_obat', name: 'Booking Hotel / Tiket', done: false },
-                { id: 'p19', category: 'dokumen_obat', name: 'Obat pribadi / masuk angin / pusing', done: false },
-                { id: 'p20', category: 'dokumen_obat', name: 'Minyak kayu putih & plester luka', done: false }
-            ];
-
-            // Safe HTML escaping for user-entered packing items/notes
-            function escapeHtml(str) {
-                return String(str)
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#39;');
+        // 5. Move Itinerary Up/Down
+        const moveBtn = e.target.closest('[data-move]');
+        if (moveBtn) {
+          e.stopPropagation();
+          const id = moveBtn.getAttribute('data-id');
+          const dir = moveBtn.getAttribute('data-move');
+          const idx = itinerary.findIndex(i => i.id === id);
+          if (idx > -1) {
+            const swapIdx = dir === 'up' ? idx - 1 : idx + 1;
+            if (swapIdx >= 0 && swapIdx < itinerary.length) {
+              const temp = itinerary[idx];
+              itinerary[idx] = itinerary[swapIdx];
+              itinerary[swapIdx] = temp;
+              safeSave(ITIN_KEY, itinerary);
+              renderItinerary();
             }
+          }
+          return;
+        }
 
-            // Graceful localStorage helpers
-            function safeGet(key) {
-                try {
-                    return window.localStorage.getItem(key);
-                } catch (err) {
-                    return null;
-                }
-            }
-            function safeSet(key, value) {
-                try {
-                    window.localStorage.setItem(key, value);
-                } catch (err) {
-                    // In-memory fallback if storage is restricted
-                }
-            }
+        // 6. Open Itinerary Detail Modal
+        const openCard = e.target.closest('[data-open]');
+        if (openCard) {
+          openModal(openCard.getAttribute('data-open'));
+          return;
+        }
 
-            function loadItinerary() {
-                try {
-                    const raw = safeGet(STORAGE_KEY);
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-                    }
-                } catch (err) {}
-                return JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
-            }
-            function saveItinerary() {
-                safeSet(STORAGE_KEY, JSON.stringify(itinerary));
-            }
+        // 7. Delete Packing Item
+        const delPack = e.target.closest('[data-del-pack]');
+        if (delPack) {
+          e.stopPropagation();
+          const id = delPack.getAttribute('data-del-pack');
+          packing = packing.filter(p => p.id !== id);
+          safeSave(PACK_KEY, packing);
+          renderPacking();
+          return;
+        }
 
-            function loadPacking() {
-                try {
-                    const raw = safeGet(PACKING_STORAGE_KEY);
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (Array.isArray(parsed)) return parsed;
-                    }
-                } catch (err) {}
-                return JSON.parse(JSON.stringify(DEFAULT_PACKING));
-            }
-            function savePacking() {
-                safeSet(PACKING_STORAGE_KEY, JSON.stringify(packingList));
-            }
+        // 8. Toggle Packing Done (full row or checkbox)
+        const togglePack = e.target.closest('[data-toggle-pack]');
+        if (togglePack) {
+          e.stopPropagation();
+          const id = togglePack.getAttribute('data-toggle-pack');
+          const item = packing.find(p => p.id === id);
+          if (item) {
+            item.done = !item.done;
+            safeSave(PACK_KEY, packing);
+            renderPacking();
+            if (item.done) fireConfetti();
+          }
+          return;
+        }
 
-            // State
-            let itinerary = loadItinerary();
-            let packingList = loadPacking();
-            let activeMainTab = 'itinerary';
-            let activePackingFilter = 'all';
-            let activeDay = 'Semua';
-            let viewMode = 'timeline';
-            let selectedItemId = null;
-            let draggedItemId = null;
-            let pendingResetMode = 'all';
-            let toastTimer = null;
+        // 9. Reset Packing
+        if (e.target.closest('#reset-pack-btn')) {
+          packing = packing.map(p => ({ ...p, done: false }));
+          safeSave(PACK_KEY, packing);
+          renderPacking();
+          return;
+        }
 
-            // Confetti burst effect (fixed!)
-            function fireConfetti(originX, originY) {
-                try {
-                    const colors = ['#6CB4EE', '#FFE66D', '#FF99C8', '#A8E6CF', '#BFA2DB', '#FFFFFF'];
-                    const x = (typeof originX === 'number' && originX > 0) ? originX : window.innerWidth / 2;
-                    const y = (typeof originY === 'number' && originY > 0) ? originY : window.innerHeight / 2;
+        // 10. Close Modal
+        if (e.target.closest('#close-modal-btn') || e.target.id === 'detail-modal') {
+          closeModal();
+          return;
+        }
 
-                    for (let i = 0; i < 16; i++) {
-                        const piece = document.createElement('div');
-                        piece.className = 'confetti-piece';
-                        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
-                        const dist = 45 + Math.random() * 65;
-                        piece.style.left = `${x}px`;
-                        piece.style.top = `${y}px`;
-                        piece.style.backgroundColor = colors[i % colors.length];
-                        piece.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-                        piece.style.setProperty('--ty', `${Math.sin(angle) * dist - 20}px`);
-                        document.body.appendChild(piece);
-                        setTimeout(() => {
-                            if (piece.parentNode) piece.parentNode.removeChild(piece);
-                        }, 800);
-                    }
-                } catch (err) {
-                    // Never block UI if confetti fails
-                }
-            }
+        // 11. Modal Done Toggle
+        if (e.target.closest('#modal-done-btn') && activeModalId) {
+          const item = itinerary.find(i => i.id === activeModalId);
+          if (item) {
+            item.done = !item.done;
+            safeSave(ITIN_KEY, itinerary);
+            updateModalDoneBtn(item.done);
+            renderItinerary();
+            if (item.done) fireConfetti();
+          }
+        }
+      });
 
-            function showToast(msg) {
-                const toast = document.getElementById('toast');
-                const toastMsg = document.getElementById('toast-msg');
-                if (!toast || !toastMsg) return;
-                toastMsg.textContent = msg;
-                toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
-                }, 2200);
-            }
+      /* ADD PACKING ITEM */
+      document.getElementById('add-pack-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('new-pack-input');
+        const val = input.value.trim();
+        if (!val) return;
+        packing.unshift({ id: 'p_' + Date.now(), name: val, done: false });
+        input.value = '';
+        safeSave(PACK_KEY, packing);
+        renderPacking();
+      });
 
-            function safeRefreshIcons() {
-                if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                    try { window.lucide.createIcons(); } catch (err) {}
-                }
-            }
+      /* AUTO-SAVE NOTE */
+      document.getElementById('modal-note').addEventListener('input', function (e) {
+        if (!activeModalId) return;
+        const item = itinerary.find(i => i.id === activeModalId);
+        if (item) {
+          item.note = e.target.value;
+          safeSave(ITIN_KEY, itinerary);
+          renderItinerary();
+        }
+      });
 
-            // Progress updaters (with null guards)
-            function updateProgress() {
-                const total = itinerary.length;
-                const done = itinerary.filter(i => i.done).length;
-                const pct = total ? Math.round((done / total) * 100) : 0;
-
-                let msg = `${done}/${total} Selesai — Yuk berangkat!`;
-                let emoji = '🎒';
-                if (pct > 0 && pct < 50) { msg = `${done}/${total} Selesai — Seru banget!`; emoji = '📸'; }
-                else if (pct >= 50 && pct < 100) { msg = `${done}/${total} Selesai — Dikit lagi!`; emoji = '🌟'; }
-                else if (total > 0 && pct === 100) { msg = `${done}/${total} Selesai — Trip Komplit!`; emoji = '🎉'; }
-
-                const lbl = document.getElementById('progress-label');
-                const em = document.getElementById('progress-emoji');
-                const pctEl = document.getElementById('progress-pct');
-                const bar = document.getElementById('progress-bar');
-                const badge = document.getElementById('badge-itinerary-count');
-
-                if (lbl) lbl.textContent = msg;
-                if (em) em.textContent = emoji;
-                if (pctEl) pctEl.textContent = `${pct}%`;
-                if (bar) bar.style.width = `${pct}%`;
-                if (badge) badge.textContent = `${done}/${total}`;
-            }
-
-            function updatePackingProgress() {
-                const total = packingList.length;
-                const done = packingList.filter(i => i.done).length;
-                const pct = total ? Math.round((done / total) * 100) : 0;
-
-                let msg = `${done} / ${total} Done — Yuk siapin koper!`;
-                let emoji = '🧳';
-                if (pct > 0 && pct < 50) { msg = `${done} / ${total} Done — Semangat packing!`; emoji = '🧦'; }
-                else if (pct >= 50 && pct < 100) { msg = `${done} / ${total} Done — Dikit lagi lengkap!`; emoji = '✨'; }
-                else if (total > 0 && pct === 100) { msg = `${done} / ${total} Done — Siap berangkat!`; emoji = '🎉'; }
-
-                const lbl = document.getElementById('packing-progress-label');
-                const em = document.getElementById('packing-progress-emoji');
-                const pctEl = document.getElementById('packing-progress-pct');
-                const bar = document.getElementById('packing-progress-bar');
-                const badge = document.getElementById('badge-packing-count');
-
-                if (lbl) lbl.textContent = msg;
-                if (em) em.textContent = emoji;
-                if (pctEl) pctEl.textContent = `${pct}%`;
-                if (bar) bar.style.width = `${pct}%`;
-                if (badge) badge.textContent = `${done}/${total} Done`;
-            }
-
-            // Tab switching
-            function setMainTab(tab) {
-                activeMainTab = tab;
-                const btnItin = document.getElementById('main-tab-itinerary');
-                const btnPack = document.getElementById('main-tab-packing');
-                const subCtrl = document.getElementById('itinerary-subcontrols');
-                const itinWrap = document.getElementById('itinerary-view-wrapper');
-                const packWrap = document.getElementById('packing-view-wrapper');
-
-                if (tab === 'itinerary') {
-                    btnItin.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-display text-sm font-bold border-2 transition bg-nata-navy text-white border-nata-navy sticker-pill-active';
-                    btnPack.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-display text-sm font-bold border-2 transition bg-white text-nata-navy border-white sticker-pill hover:bg-nata-butter/60';
-                    subCtrl.classList.remove('hidden');
-                    itinWrap.classList.remove('hidden');
-                    packWrap.classList.add('hidden');
-                    renderContent();
-                } else {
-                    btnPack.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-display text-sm font-bold border-2 transition bg-nata-navy text-white border-nata-navy sticker-pill-active';
-                    btnItin.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-display text-sm font-bold border-2 transition bg-white text-nata-navy border-white sticker-pill hover:bg-nata-butter/60';
-                    subCtrl.classList.add('hidden');
-                    itinWrap.classList.add('hidden');
-                    packWrap.classList.remove('hidden');
-                    renderPackingList();
-                }
-            }
-
-            // Render Packing List
-            function renderPackingList() {
-                const filterEl = document.getElementById('packing-filter-chips');
-                const filters = [
-                    { key: 'all', label: 'Semua' },
-                    { key: 'todo', label: 'Belum' },
-                    { key: 'done', label: 'Done' }
-                ];
-                filterEl.innerHTML = filters.map(f => {
-                    const active = activePackingFilter === f.key;
-                    return `
-                        <button type="button" data-action="set-packing-filter" data-filter="${f.key}"
-                            class="px-3.5 py-1.5 rounded-full font-display text-xs font-bold border-2 transition ${
-                                active
-                                    ? 'bg-nata-navy text-white border-nata-navy'
-                                    : 'bg-white text-nata-navy border-nata-border hover:bg-nata-sky'
-                            }">
-                            ${f.label}
-                        </button>
-                    `;
-                }).join('');
-
-                const container = document.getElementById('packing-list-container');
-                let html = '';
-
-                PACKING_CATEGORIES.forEach(cat => {
-                    const catItems = packingList.filter(item => {
-                        if (item.category !== cat.key) return false;
-                        if (activePackingFilter === 'todo') return !item.done;
-                        if (activePackingFilter === 'done') return item.done;
-                        return true;
-                    });
-                    if (catItems.length === 0) return;
-
-                    const catAll = packingList.filter(i => i.category === cat.key);
-                    const catDone = catAll.filter(i => i.done).length;
-
-                    html += `
-                        <section class="sticker-card p-4 bg-white">
-                            <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b-2 border-dashed border-nata-sky">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-xl ${cat.bg} border border-white shadow-sm flex items-center justify-center text-lg">
-                                        ${cat.emoji}
-                                    </div>
-                                    <h3 class="font-display text-base font-bold text-nata-navy">${cat.label}</h3>
-                                </div>
-                                <span class="text-[11px] font-extrabold text-nata-deep bg-nata-sky px-2.5 py-0.5 rounded-full">
-                                    ${catDone}/${catAll.length} Done
-                                </span>
-                            </div>
-                            <div class="space-y-2">
-                                ${catItems.map(item => `
-                                    <div role="button" tabindex="0" data-action="toggle-packing" data-id="${escapeHtml(item.id)}"
-                                        class="flex items-center gap-3 p-2.5 rounded-2xl border-2 cursor-pointer transition select-none ${
-                                            item.done
-                                                ? 'bg-nata-mint/45 border-emerald-200'
-                                                : 'bg-nata-sky/25 border-transparent hover:border-nata-border'
-                                        }">
-                                        <span class="w-7 h-7 rounded-xl border-2 flex items-center justify-center font-display text-xs font-bold shrink-0 transition pointer-events-none ${
-                                            item.done
-                                                ? 'bg-emerald-400 border-emerald-500 text-white'
-                                                : 'bg-white border-nata-border text-transparent'
-                                        }">✓</span>
-                                        <span class="flex-1 text-sm font-bold transition pointer-events-none ${
-                                            item.done ? 'line-through text-nata-navy/45' : 'text-nata-navy'
-                                        }">${escapeHtml(item.name)}</span>
-                                        ${item.done ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold shrink-0 pointer-events-none">Done ✓</span>` : ''}
-                                        <button type="button" data-action="delete-packing" data-id="${escapeHtml(item.id)}" title="Hapus barang"
-                                            class="p-2 rounded-xl text-nata-navy/40 hover:text-rose-500 hover:bg-rose-50 transition shrink-0">
-                                            <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none"></i>
-                                        </button>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </section>
-                    `;
-                });
-
-                if (!html) {
-                    html = `
-                        <div class="sticker-card p-8 bg-white text-center">
-                            <div class="text-4xl mb-2">✨</div>
-                            <p class="font-display text-base font-bold text-nata-navy">Tidak ada barang di filter ini</p>
-                            <p class="text-xs font-semibold text-nata-navy/60 mt-1">Coba pilih filter "Semua" atau tambah barang baru di atas ya!</p>
-                        </div>
-                    `;
-                }
-
-                container.innerHTML = html;
-                updatePackingProgress();
-                safeRefreshIcons();
-            }
-
-            // Render Day Tabs
-            function renderTabs() {
-                const el = document.getElementById('day-tabs');
-                el.innerHTML = DAYS.map(d => {
-                    const active = activeDay === d.key;
-                    return `
-                        <button type="button" data-action="select-day" data-day="${d.key}"
-                            class="snap-start shrink-0 px-4 py-2 rounded-full font-display text-xs sm:text-sm font-semibold border-2 flex items-center gap-1.5 ${
-                                active
-                                    ? 'bg-nata-navy text-white border-nata-navy sticker-pill-active scale-[1.03]'
-                                    : 'bg-white text-nata-navy border-white sticker-pill hover:bg-nata-butter/60'
-                            }">
-                            <span>${d.emoji}</span>
-                            <span>${d.label}</span>
-                        </button>
-                    `;
-                }).join('');
-            }
-
-            function selectDay(dayKey) {
-                activeDay = dayKey;
-                renderTabs();
-                renderContent();
-            }
-
-            function setViewMode(mode) {
-                viewMode = mode;
-                const btnT = document.getElementById('btn-view-timeline');
-                const btnD = document.getElementById('btn-view-deck');
-                const hint = document.getElementById('deck-hint');
-                if (mode === 'timeline') {
-                    btnT.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-display text-xs font-semibold transition bg-nata-navy text-white';
-                    btnD.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-display text-xs font-semibold transition text-nata-navy/70 hover:text-nata-navy';
-                    hint.classList.add('hidden');
-                    hint.classList.remove('inline-flex');
-                } else {
-                    btnD.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-display text-xs font-semibold transition bg-nata-navy text-white';
-                    btnT.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-display text-xs font-semibold transition text-nata-navy/70 hover:text-nata-navy';
-                    hint.classList.remove('hidden');
-                    hint.classList.add('inline-flex');
-                }
-                renderContent();
-            }
-
-            function buildTimelineCard(item, idx, totalInDay, canReorder) {
-                const cat = CATEGORY_STYLE[item.category] || CATEGORY_STYLE.nature;
-                return `
-                    <div class="sticker-card p-3.5 sm:p-4 mb-4 cursor-pointer flex items-center gap-3.5 relative ${item.done ? 'opacity-80 bg-nata-mint/30' : ''}"
-                        data-action="open-detail" data-id="${escapeHtml(item.id)}"
-                        draggable="${canReorder}">
-
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${cat.bg} border-2 border-white shadow-sm flex items-center justify-center text-2xl sm:text-3xl shrink-0 pointer-events-none">
-                            ${cat.emoji}
-                        </div>
-
-                        <div class="min-w-0 flex-1 pointer-events-none">
-                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-nata-sky text-nata-deep text-[11px] font-extrabold">
-                                    ⏰ ${escapeHtml(item.start)} – ${escapeHtml(item.end)}
-                                </span>
-                                ${activeDay === 'Semua' ? `<span class="px-2 py-0.5 rounded-full bg-nata-butter text-nata-navy text-[10px] font-extrabold">${escapeHtml(item.day)}</span>` : ''}
-                            </div>
-                            <h3 class="font-display text-base sm:text-lg font-bold text-nata-navy leading-snug ${item.done ? 'line-through text-nata-navy/50' : ''}">
-                                ${escapeHtml(item.title)}
-                            </h3>
-                            <p class="text-xs sm:text-sm font-semibold text-nata-navy/65 truncate">${escapeHtml(item.desc)}</p>
-                            ${item.notes ? `<div class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-nata-deep bg-nata-butter/60 px-2 py-0.5 rounded-lg max-w-full"><span class="truncate">📝 ${escapeHtml(item.notes)}</span></div>` : ''}
-                        </div>
-
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            ${canReorder ? `
-                                <div class="flex flex-col items-center">
-                                    <button type="button" data-action="move-item" data-id="${escapeHtml(item.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}
-                                        class="p-1.5 rounded-lg text-nata-navy/50 hover:text-nata-navy hover:bg-nata-sky disabled:opacity-20 transition" title="Naik">
-                                        <i data-lucide="chevron-up" class="w-4 h-4 pointer-events-none"></i>
-                                    </button>
-                                    <button type="button" data-action="move-item" data-id="${escapeHtml(item.id)}" data-dir="1" ${idx === totalInDay - 1 ? 'disabled' : ''}
-                                        class="p-1.5 rounded-lg text-nata-navy/50 hover:text-nata-navy hover:bg-nata-sky disabled:opacity-20 transition" title="Turun">
-                                        <i data-lucide="chevron-down" class="w-4 h-4 pointer-events-none"></i>
-                                    </button>
-                                </div>
-                            ` : ''}
-                            <button type="button" data-action="toggle-itinerary" data-id="${escapeHtml(item.id)}" title="Tandai Selesai"
-                                class="w-10 h-10 rounded-2xl border-2 flex items-center justify-center font-display text-sm font-bold transition active:scale-90 ${
-                                    item.done
-                                        ? 'bg-emerald-400 border-emerald-500 text-white shadow-sm'
-                                        : 'bg-nata-sky/50 border-nata-border text-nata-navy/30 hover:border-nata-blue'
-                                }">
-                                ${item.done ? '✓' : ''}
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }
-
-            function buildDeckCard(item) {
-                const cat = CATEGORY_STYLE[item.category] || CATEGORY_STYLE.nature;
-                return `
-                    <div data-action="open-detail" data-id="${escapeHtml(item.id)}"
-                        class="swipe-card shrink-0 w-[80vw] sm:w-[300px] sticker-card overflow-hidden cursor-pointer flex flex-col ${item.done ? 'opacity-85' : ''}">
-                        <div class="${cat.bg} p-5 flex items-center justify-between border-b-2 border-white">
-                            <span class="px-3 py-1 rounded-full bg-white text-nata-navy font-display text-xs font-bold shadow-sm pointer-events-none">${escapeHtml(item.day)}</span>
-                            <button type="button" data-action="toggle-itinerary" data-id="${escapeHtml(item.id)}"
-                                class="w-9 h-9 rounded-xl border-2 flex items-center justify-center font-bold text-sm transition ${
-                                    item.done ? 'bg-emerald-400 border-emerald-500 text-white' : 'bg-white border-nata-border text-transparent'
-                                }">✓</button>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col items-center text-center pointer-events-none">
-                            <div class="w-20 h-20 rounded-3xl ${cat.bg} border-4 border-white shadow-md flex items-center justify-center text-4xl -mt-12 mb-3">
-                                ${cat.emoji}
-                            </div>
-                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-nata-sky text-nata-deep text-xs font-extrabold mb-2">
-                                ⏰ ${escapeHtml(item.start)} – ${escapeHtml(item.end)}
-                            </span>
-                            <h3 class="font-display text-xl font-bold text-nata-navy leading-snug ${item.done ? 'line-through opacity-55' : ''}">${escapeHtml(item.title)}</h3>
-                            <p class="text-sm font-semibold text-nata-navy/65 mt-1">${escapeHtml(item.desc)}</p>
-                            <div class="mt-auto pt-4 w-full">
-                                <span class="inline-flex items-center justify-center w-full py-2.5 rounded-2xl bg-nata-sky text-nata-deep font-display text-xs font-bold">
-                                    Tap untuk Maps & Catatan ✨
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            function renderContent() {
-                const container = document.getElementById('itinerary-container');
-                const titleEl = document.getElementById('section-title');
-                const subEl = document.getElementById('section-subtitle');
-
-                const filtered = activeDay === 'Semua'
-                    ? itinerary
-                    : itinerary.filter(i => i.day === activeDay);
-
-                if (activeDay === 'Semua') {
-                    titleEl.innerHTML = 'Semua Hari <span>🌈</span>';
-                    subEl.textContent = 'Tap kartu buat lihat detail, Maps & catatan seru!';
-                } else {
-                    const dObj = DAYS.find(d => d.key === activeDay);
-                    titleEl.innerHTML = `Hari ${dObj.label} <span>${dObj.emoji}</span>`;
-                    subEl.textContent = 'Seret kartu atau pakai panah buat atur ulang jadwal!';
-                }
-
-                if (viewMode === 'deck') {
-                    container.innerHTML = `
-                        <div class="swipe-deck flex items-stretch gap-4 overflow-x-auto no-scrollbar pb-6 pt-3 -mx-4 px-4 sm:mx-0 sm:px-0">
-                            ${filtered.map(item => buildDeckCard(item)).join('')}
-                        </div>
-                    `;
-                } else if (activeDay === 'Semua') {
-                    let html = '';
-                    ['Kamis', 'Jumat', 'Sabtu', 'Minggu'].forEach(day => {
-                        const dayItems = itinerary.filter(i => i.day === day);
-                        const dObj = DAYS.find(d => d.key === day);
-                        html += `
-                            <section class="mb-7">
-                                <div class="flex items-center gap-2.5 mb-3">
-                                    <span class="px-3.5 py-1 rounded-full bg-white text-nata-navy font-display font-bold text-sm border-2 border-white shadow-[0_3px_0_#CFE6F7]">
-                                        ${dObj.emoji} ${day}
-                                    </span>
-                                    <div class="h-0.5 flex-1 border-t-2 border-dashed border-nata-mid"></div>
-                                    <span class="text-xs font-extrabold text-nata-deep">${dayItems.length} agenda</span>
-                                </div>
-                                ${dayItems.map((item, idx) => buildTimelineCard(item, idx, dayItems.length, false)).join('')}
-                            </section>
-                        `;
-                    });
-                    container.innerHTML = html;
-                } else {
-                    container.innerHTML = filtered.map((item, idx) => buildTimelineCard(item, idx, filtered.length, true)).join('');
-                }
-
-                updateProgress();
-                safeRefreshIcons();
-            }
-
-            // Actions
-            function toggleItineraryDone(id, e) {
-                const item = itinerary.find(i => i.id === id);
-                if (!item) return;
-                item.done = !item.done;
-                saveItinerary();
-                if (item.done) fireConfetti(e ? e.clientX : undefined, e ? e.clientY : undefined);
-                if (selectedItemId === id) syncModalToggleUI(item.done);
-                renderContent();
-                showToast(item.done ? 'Yeay! Agenda Done 🎉' : 'Status dibatalkan');
-            }
-
-            function togglePackingDone(id, e) {
-                const item = packingList.find(i => i.id === id);
-                if (!item) return;
-                item.done = !item.done;
-                savePacking();
-                if (item.done) fireConfetti(e ? e.clientX : undefined, e ? e.clientY : undefined);
-                renderPackingList();
-                showToast(item.done ? 'Siap! Barang Done ✓' : 'Centang dibatalkan');
-            }
-
-            function moveItineraryItem(id, dir) {
-                const item = itinerary.find(i => i.id === id);
-                if (!item) return;
-                const sameDay = itinerary.filter(i => i.day === item.day);
-                const idx = sameDay.findIndex(i => i.id === id);
-                const targetIdx = idx + dir;
-                if (targetIdx < 0 || targetIdx >= sameDay.length) return;
-                const gA = itinerary.findIndex(i => i.id === id);
-                const gB = itinerary.findIndex(i => i.id === sameDay[targetIdx].id);
-                [itinerary[gA], itinerary[gB]] = [itinerary[gB], itinerary[gA]];
-                saveItinerary();
-                renderContent();
-                showToast('Urutan diperbarui ✨');
-            }
-
-            // Detail Modal
-            function openDetailModal(id) {
-                const item = itinerary.find(i => i.id === id);
-                if (!item) return;
-                selectedItemId = id;
-                const cat = CATEGORY_STYLE[item.category] || CATEGORY_STYLE.nature;
-
-                document.getElementById('modal-banner').className = `${cat.bg} px-6 pt-5 pb-5 relative shrink-0`;
-                document.getElementById('modal-emoji-box').textContent = cat.emoji;
-                document.getElementById('modal-day-badge').textContent = item.day;
-                document.getElementById('modal-cat-badge').textContent = cat.label;
-                document.getElementById('modal-title').textContent = item.title;
-                document.getElementById('modal-time').innerHTML = `<span>⏰</span> ${item.start} – ${item.end} WIB`;
-                document.getElementById('modal-desc').textContent = item.desc;
-                document.getElementById('modal-tips').textContent = item.tips;
-                document.getElementById('modal-notes').value = item.notes || '';
-                document.getElementById('modal-maps-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query || item.title + ' Bandung')}`;
-
-                syncModalToggleUI(item.done);
-
-                const modal = document.getElementById('detail-modal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-
-            function syncModalToggleUI(done) {
-                const btn = document.getElementById('modal-toggle-btn');
-                const circle = document.getElementById('modal-check-circle');
-                const badge = document.getElementById('modal-status-badge');
-                if (done) {
-                    btn.className = 'w-full flex items-center justify-between p-3.5 rounded-2xl border-2 border-emerald-400 bg-nata-mint/60 transition font-display';
-                    circle.className = 'w-7 h-7 rounded-xl border-2 border-emerald-500 bg-emerald-400 text-white flex items-center justify-center text-sm transition';
-                    circle.textContent = '✓';
-                    badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500 text-white';
-                    badge.textContent = 'Done 🎉';
-                } else {
-                    btn.className = 'w-full flex items-center justify-between p-3.5 rounded-2xl border-2 border-nata-border bg-white hover:bg-nata-sky/40 transition font-display';
-                    circle.className = 'w-7 h-7 rounded-xl border-2 border-nata-border text-transparent flex items-center justify-center text-sm transition';
-                    circle.textContent = '✓';
-                    badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-nata-sky text-nata-deep';
-                    badge.textContent = 'Belum';
-                }
-            }
-
-            function closeDetailModal() {
-                const modal = document.getElementById('detail-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                selectedItemId = null;
-            }
-
-            // Reset Modal
-            function openResetModal(mode) {
-                pendingResetMode = mode;
-                const title = document.getElementById('reset-modal-title');
-                const desc = document.getElementById('reset-modal-desc');
-                if (mode === 'checks') {
-                    title.textContent = 'Reset Centang?';
-                    desc.textContent = 'Semua tanda selesai itinerary akan dikosongkan, tapi urutan dan catatanmu tetap aman.';
-                } else if (mode === 'packing_checks') {
-                    title.textContent = 'Reset Perlengkapan?';
-                    desc.textContent = 'Semua centang Done pada daftar perlengkapan akan dikosongkan. Barang tambahanmu tetap aman.';
-                } else {
-                    title.textContent = 'Reset Semua?';
-                    desc.textContent = 'Urutan jadwal, centang selesai, catatan, dan perlengkapan akan kembali ke awal Nata Trip.';
-                }
-                const modal = document.getElementById('reset-modal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-
-            function closeResetModal() {
-                const modal = document.getElementById('reset-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-
-            function confirmResetAction() {
-                if (pendingResetMode === 'checks') {
-                    itinerary.forEach(i => { i.done = false; });
-                    saveItinerary();
-                    renderContent();
-                    showToast('Semua centang itinerary direset 🔄');
-                } else if (pendingResetMode === 'packing_checks') {
-                    packingList.forEach(i => { i.done = false; });
-                    savePacking();
-                    renderPackingList();
-                    showToast('Centang perlengkapan direset 🔄');
-                } else {
-                    itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
-                    packingList = JSON.parse(JSON.stringify(DEFAULT_PACKING));
-                    saveItinerary();
-                    savePacking();
-                    renderTabs();
-                    renderContent();
-                    renderPackingList();
-                    showToast('Itinerary & perlengkapan kembali ke awal ✨');
-                }
-                closeResetModal();
-            }
-
-            // SINGLE CLEAN CLICK EVENT DELEGATION
-            document.addEventListener('click', function (e) {
-                // Close modals when clicking backdrop
-                if (e.target.id === 'detail-modal') {
-                    closeDetailModal();
-                    return;
-                }
-                if (e.target.id === 'reset-modal') {
-                    closeResetModal();
-                    return;
-                }
-
-                const el = e.target.closest('[data-action]');
-                if (!el) return;
-
-                const action = el.getAttribute('data-action');
-                switch (action) {
-                    case 'switch-tab':
-                        setMainTab(el.getAttribute('data-tab'));
-                        break;
-                    case 'select-day':
-                        selectDay(el.getAttribute('data-day'));
-                        break;
-                    case 'set-view':
-                        setViewMode(el.getAttribute('data-mode'));
-                        break;
-                    case 'toggle-itinerary':
-                        e.stopPropagation();
-                        toggleItineraryDone(el.getAttribute('data-id'), e);
-                        break;
-                    case 'move-item':
-                        e.stopPropagation();
-                        moveItineraryItem(el.getAttribute('data-id'), parseInt(el.getAttribute('data-dir'), 10));
-                        break;
-                    case 'open-detail':
-                        openDetailModal(el.getAttribute('data-id'));
-                        break;
-                    case 'close-detail':
-                        closeDetailModal();
-                        break;
-                    case 'toggle-modal-done':
-                        if (selectedItemId) toggleItineraryDone(selectedItemId, e);
-                        break;
-                    case 'set-packing-filter':
-                        activePackingFilter = el.getAttribute('data-filter');
-                        renderPackingList();
-                        break;
-                    case 'toggle-packing':
-                        togglePackingDone(el.getAttribute('data-id'), e);
-                        break;
-                    case 'delete-packing':
-                        e.stopPropagation();
-                        packingList = packingList.filter(i => i.id !== el.getAttribute('data-id'));
-                        savePacking();
-                        renderPackingList();
-                        showToast('Barang dihapus');
-                        break;
-                    case 'open-reset':
-                        openResetModal(el.getAttribute('data-mode'));
-                        break;
-                    case 'close-reset':
-                        closeResetModal();
-                        break;
-                    case 'confirm-reset':
-                        confirmResetAction();
-                        break;
-                }
-            });
-
-            // Auto-save note input
-            document.getElementById('modal-notes').addEventListener('input', function (e) {
-                if (!selectedItemId) return;
-                const item = itinerary.find(i => i.id === selectedItemId);
-                if (!item) return;
-                item.notes = e.target.value;
-                saveItinerary();
-                renderContent();
-            });
-
-            // Add new packing item form
-            document.getElementById('add-packing-form').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const input = document.getElementById('new-packing-name');
-                const catSelect = document.getElementById('new-packing-category');
-                const name = input.value.trim();
-                if (!name) return;
-
-                packingList.push({
-                    id: 'p_' + Date.now(),
-                    category: catSelect.value,
-                    name: name,
-                    done: false
-                });
-                input.value = '';
-                savePacking();
-                renderPackingList();
-                showToast('Barang ditambahkan ✨');
-            });
-
-            // Drag & Drop reordering on desktop (delegated)
-            const itinContainer = document.getElementById('itinerary-container');
-            itinContainer.addEventListener('dragstart', function (e) {
-                const card = e.target.closest('[data-action="open-detail"]');
-                if (!card || card.getAttribute('draggable') !== 'true') return;
-                draggedItemId = card.getAttribute('data-id');
-                card.classList.add('dragging');
-                if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
-            });
-            itinContainer.addEventListener('dragover', function (e) {
-                const card = e.target.closest('[data-action="open-detail"]');
-                if (!card || !draggedItemId) return;
-                e.preventDefault();
-                card.classList.add('drag-over');
-            });
-            itinContainer.addEventListener('dragleave', function (e) {
-                const card = e.target.closest('[data-action="open-detail"]');
-                if (card) card.classList.remove('drag-over');
-            });
-            itinContainer.addEventListener('drop', function (e) {
-                const card = e.target.closest('[data-action="open-detail"]');
-                if (!card || !draggedItemId) return;
-                e.preventDefault();
-                card.classList.remove('drag-over');
-                const targetId = card.getAttribute('data-id');
-                if (draggedItemId === targetId) return;
-                const fromIdx = itinerary.findIndex(i => i.id === draggedItemId);
-                const toIdx = itinerary.findIndex(i => i.id === targetId);
-                if (fromIdx === -1 || toIdx === -1 || itinerary[fromIdx].day !== itinerary[toIdx].day) return;
-                const [moved] = itinerary.splice(fromIdx, 1);
-                itinerary.splice(toIdx, 0, moved);
-                saveItinerary();
-                renderContent();
-                showToast('Urutan diperbarui ✨');
-            });
-            itinContainer.addEventListener('dragend', function () {
-                document.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
-                document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
-                draggedItemId = null;
-            });
-
-            // Swipe left/right to switch days in Timeline mode
-            let touchStartX = 0;
-            const swipeArea = document.getElementById('swipe-area');
-            swipeArea.addEventListener('touchstart', function (e) {
-                if (activeMainTab !== 'itinerary' || viewMode === 'deck') return;
-                touchStartX = e.changedTouches[0].screenX;
-            }, { passive: true });
-            swipeArea.addEventListener('touchend', function (e) {
-                if (activeMainTab !== 'itinerary' || viewMode === 'deck') return;
-                const diff = e.changedTouches[0].screenX - touchStartX;
-                if (Math.abs(diff) < 75) return;
-                const idx = DAYS.findIndex(d => d.key === activeDay);
-                if (diff < 0 && idx < DAYS.length - 1) selectDay(DAYS[idx + 1].key);
-                else if (diff > 0 && idx > 0) selectDay(DAYS[idx - 1].key);
-            }, { passive: true });
-
-            // Init
-            renderTabs();
-            renderContent();
-            updatePackingProgress();
-        })();
-    </script>
+      /* INIT */
+      renderItinerary();
+      renderPacking();
+    })();
+  </script>
 </body>
 </html>
-```
