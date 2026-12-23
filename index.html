@@ -929,8 +929,9 @@
         const pct = total ? Math.round((doneCount / total) * 100) : 0;
 
         document.getElementById('itin-pill').textContent = `${doneCount}/${total}`;
-        document.getElementById('itin-sub').textContent = `${doneCount} /${total} Selesai`;
-        document.getElementById('itin-pct').textContent = `${pct}\%`; document.getElementById('itin-bar').style.width = `${pct}%`;
+        document.getElementById('itin-sub').textContent = `${doneCount} / ${total} Selesai`;
+        document.getElementById('itin-pct').textContent = `${pct}%`;
+        document.getElementById('itin-bar').style.width = `${pct}%`;
 
         const list = document.getElementById('itin-list');
         const filtered = currentDay === 'Semua' ? itinerary : itinerary.filter(i => i.day === currentDay);
@@ -948,7 +949,8 @@
                 <span class="day-tag">${item.day}</span>
                 <span class="time-tag">⏰ ${item.time}</span>
               </div>
-              <div class="itin-title">${item.emoji} ${item.title}</div>${item.note ? `<span class="note-indicator">📝 ${item.note}</span>` : ''}
+              <div class="itin-title">${item.emoji} ${item.title}</div>
+              ${item.note ? `<span class="note-indicator">📝 ${item.note}</span>` : ''}
             </div>
             <div class="itin-actions">
               <button type="button" class="move-btn" data-move="up" data-id="${item.id}" title="Naikkan">▲</button>
@@ -964,8 +966,10 @@
         const doneCount = packing.filter(p => p.done).length;
         const pct = total ? Math.round((doneCount / total) * 100) : 0;
 
-        document.getElementById('pack-pill').textContent = `${doneCount}/${total}`; document.getElementById('pack-sub').textContent = `${doneCount} / ${total} Done —${doneCount === total && total > 0 ? 'Koper siap jalan!' : 'Yuk siapin koper!'}`;
-        document.getElementById('pack-pct').textContent = `${pct}\%`; document.getElementById('pack-bar').style.width = `${pct}%`;
+        document.getElementById('pack-pill').textContent = `${doneCount}/${total}`;
+        document.getElementById('pack-sub').textContent = `${doneCount} / ${total} Done — ${doneCount === total && total > 0 ? 'Koper siap jalan!' : 'Yuk siapin koper!'}`;
+        document.getElementById('pack-pct').textContent = `${pct}%`;
+        document.getElementById('pack-bar').style.width = `${pct}%`;
 
         const list = document.getElementById('pack-list');
         const filtered = packing.filter(p => {
@@ -996,8 +1000,39 @@
         activeModalId = id;
         document.getElementById('modal-day').textContent = item.day;
         document.getElementById('modal-time').textContent = item.time;
-        document.getElementById('modal-title').textContent = `${item.emoji}${item.title}`;
-        document.getElementById('modal-maps').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query \vert{}\vert{} item.title + ' Bandung')}`; document.getElementById('modal-note').value = item.note \vert{}\vert{} ''; updateModalDoneBtn(item.done); document.getElementById('detail-modal').classList.add('open'); }  function updateModalDoneBtn(isDone) { const btn = document.getElementById('modal-done-btn'); if (isDone) { btn.classList.add('active'); btn.textContent = '🎉 Sudah Selesai (Done)'; } else { btn.classList.remove('active'); btn.textContent = '✅ Tandai Selesai'; } }  function closeModal() { document.getElementById('detail-modal').classList.remove('open'); activeModalId = null; }  /* DELEGATED CLICK HANDLER */ document.addEventListener('click', function (e) { // 1. Main Tabs const tabBtn = e.target.closest('.main-tab[data-tab]'); if (tabBtn) { const target = tabBtn.getAttribute('data-tab'); document.querySelectorAll('.main-tab[data-tab]').forEach(b => b.classList.remove('active')); tabBtn.classList.add('active'); document.querySelectorAll('.panel').forEach(p => p.classList.remove('active')); document.getElementById(`panel-${target}`).classList.add('active');
+        document.getElementById('modal-title').textContent = `${item.emoji} ${item.title}`;
+        document.getElementById('modal-maps').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query || item.title + ' Bandung')}`;
+        document.getElementById('modal-note').value = item.note || '';
+        updateModalDoneBtn(item.done);
+        document.getElementById('detail-modal').classList.add('open');
+      }
+
+      function updateModalDoneBtn(isDone) {
+        const btn = document.getElementById('modal-done-btn');
+        if (isDone) {
+          btn.classList.add('active');
+          btn.textContent = '🎉 Sudah Selesai (Done)';
+        } else {
+          btn.classList.remove('active');
+          btn.textContent = '✅ Tandai Selesai';
+        }
+      }
+
+      function closeModal() {
+        document.getElementById('detail-modal').classList.remove('open');
+        activeModalId = null;
+      }
+
+      /* DELEGATED CLICK HANDLER */
+      document.addEventListener('click', function (e) {
+        // 1. Main Tabs
+        const tabBtn = e.target.closest('.main-tab[data-tab]');
+        if (tabBtn) {
+          const target = tabBtn.getAttribute('data-tab');
+          document.querySelectorAll('.main-tab[data-tab]').forEach(b => b.classList.remove('active'));
+          tabBtn.classList.add('active');
+          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+          document.getElementById(`panel-${target}`).classList.add('active');
           return;
         }
 
